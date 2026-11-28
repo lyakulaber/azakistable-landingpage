@@ -414,3 +414,7 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
 
 /* Reihenfolge: erst Über mich, dann Schreibtisch */
 .founder + .desk { padding-top: clamp(80px, 11vw, 160px) !important; }
+
+/* Foto: oben etwas abschneiden, Zoom beim Hover */
+.founder-img > img { object-position: 50% 55%; transition: transform .9s var(--ease); }
+.founder-img:hover > img { transform: translateY(var(--py, 0)) scale(1.28); }

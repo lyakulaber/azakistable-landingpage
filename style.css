@@ -296,3 +296,11 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
 /* Hero-Abstände: Text näher am Logo, Button weiter unten */
 .hero-logo img { margin-bottom: clamp(-22px, -1.4vw, -8px); }
 .hero-tags { margin: 12px 0 clamp(44px, 5.5vw, 80px); }
+
+/* Formular: Abstand unten & mehr Chips */
+.signup-form .form-msg:empty { display: none; }
+.signup .signup-form { padding: clamp(24px, 3vw, 36px) clamp(22px, 3vw, 36px) clamp(22px, 2.6vw, 30px); }
+.modal { padding-bottom: 26px; }
+.modal .signup-form .btn-dark { margin-top: 4px; }
+.interests { gap: 6px; }
+.interests span { font-size: 17px; padding: 6px 14px; }

@@ -418,3 +418,35 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
 /* Foto: oben etwas abschneiden, Zoom beim Hover */
 .founder-img > img { object-position: 50% 55%; transition: transform .9s var(--ease); }
 .founder-img:hover > img { transform: translateY(var(--py, 0)) scale(1.28); }
+
+/* Moodboard (eigenes Bild) */
+.desk-mood { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius); background: rgb(252, 250, 248); }
+.desk-mood img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--ease); }
+.desk-mood:hover img { transform: scale(1.04); }
+.desk-mood .mask { position: absolute; background: rgb(252, 250, 248); pointer-events: none; transition: transform 1.2s var(--ease); }
+.mask-badge { left: 87.7%; top: 1.2%; width: 9.3%; height: 5.3%; }
+.mask-mute { left: 90.6%; top: 92.6%; width: 6.4%; height: 5.5%; }
+.desk-mood:hover .mask { transform: scale(1.04); }
+.desk-mood img, .desk-mood .mask { transition: none; }
+.desk-mood:hover img, .desk-mood:hover .mask { transform: none; }
+.desk-mood-inner { position: relative; transition: transform 1.2s var(--ease); }
+.desk-mood:hover .desk-mood-inner { transform: scale(1.04); }
+
+/* ---------- Impressum & Datenschutz ---------- */
+.legal { background: var(--paper); }
+.legal-head { position: relative; display: flex; justify-content: center; align-items: center; padding: 22px var(--side); }
+.legal-head .back-link { position: absolute; left: var(--side); top: 50%; transform: translateY(-50%); }
+.legal-head .back-link:hover { transform: translateY(-50%); }
+.legal-logo img { height: 64px; width: auto; }
+.legal-main { max-width: 760px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) 16px clamp(72px, 9vw, 120px); }
+.legal-main h1 { font-size: clamp(36px, 4.6vw, 60px); margin-bottom: clamp(32px, 4vw, 48px); }
+.legal-main section { margin-bottom: 32px; }
+.legal-main h2 { font-size: 19px; letter-spacing: -0.02em; margin-bottom: 8px; }
+.legal-main p { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 20px; line-height: 1.55; color: #2b2b28; }
+.todo { background: #fbecc7; border-radius: 4px; padding: 0 4px; font-family: var(--sans); font-size: 15px; }
+@media (max-width: 560px) {
+  .legal-head { justify-content: flex-end; }
+  .legal-head .back-link { left: 16px; }
+  .legal-logo img { height: 48px; }
+}
+.legal-main section { padding: 0 !important; margin-bottom: 32px; }

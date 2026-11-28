@@ -374,3 +374,17 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
 .founder-img { aspect-ratio: 3 / 4; }
 .founder-img > img { object-position: 50% 30%; }
 @media (max-width: 760px) { .back-link { position: static; margin-bottom: 32px; } }
+
+/* Mission, Vision & Werte: große Typo auf Weiß statt Karten */
+.mission { background: var(--paper); }
+.mission .section-head { margin-bottom: clamp(24px, 3vw, 40px); }
+.mission-grid { display: block; max-width: 1180px; }
+.mission-card { background: none; border-radius: 0; padding: clamp(28px, 3.6vw, 52px) 0; display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: clamp(16px, 4vw, 64px); align-items: baseline; }
+.reveal-kids.in > .mission-card:hover { transform: none; }
+.mission-card .step-no { display: none; }
+.mission-card h3 { font-size: 14px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--green-deep); margin: 0; }
+.mission-card p { font-size: clamp(28px, 3.4vw, 50px); line-height: 1.18; color: var(--ink); letter-spacing: -0.025em; }
+.values { gap: 0; }
+.values li { background: none; padding: 0; font-size: clamp(28px, 3.4vw, 50px); line-height: 1.25; letter-spacing: -0.025em; }
+.values li:not(:last-child)::after { content: "·"; margin: 0 .35em; color: var(--green); }
+@media (max-width: 760px) { .mission-card { grid-template-columns: 1fr; gap: 10px; } }

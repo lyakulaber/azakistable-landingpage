@@ -304,3 +304,7 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
 .modal .signup-form .btn-dark { margin-top: 4px; }
 .interests { gap: 6px; }
 .interests span { font-size: 17px; padding: 6px 14px; }
+
+/* Hero-Block etwas tiefer */
+.hero-inner { margin-top: clamp(48px, 11vh, 130px); }
+@media (max-width: 760px) { .hero-inner { margin-top: clamp(24px, 6vh, 60px); } }

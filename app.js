@@ -8,7 +8,7 @@
   // ---------- Navigation: transparent über dem Hero, danach weiß ----------
   const nav = $('#nav');
   const hero = $('.hero');
-  const onScroll = () => nav.classList.toggle('solid', window.scrollY > hero.offsetHeight - 80);
+  const onScroll = () => nav.classList.toggle('solid', !hero || window.scrollY > hero.offsetHeight - 80);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
@@ -28,7 +28,7 @@
       links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['about', 'events', 'community'].forEach((id) => spy.observe(document.getElementById(id)));
+  ['about', 'events', 'community'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
 
   // ---------- Einblenden beim Scrollen ----------
   const rv = new IntersectionObserver((entries) => {
@@ -50,13 +50,13 @@
   if (!reduce) {
     const heroBg = $('.hero-bg');
     const heroInner = $('.hero-inner');
-    const para = $$('[data-parallax] img');
+    const para = $$('[data-parallax] > img');
     let ticking = false;
     const frame = () => {
       ticking = false;
-      const h = hero.offsetHeight;
-      const y = Math.min(Math.max(window.scrollY, 0), h);
-      {
+      if (hero) {
+        const h = hero.offsetHeight;
+        const y = Math.min(Math.max(window.scrollY, 0), h);
         const p = y / h;
         heroBg.style.transform = `translateY(${y * 0.12}px)`;
         heroInner.style.transform = `translateY(${y * 0.18}px)`;
@@ -73,7 +73,7 @@
     window.addEventListener('scroll', req, { passive: true });
     window.addEventListener('resize', req);
     // erst nach dem Intro-Zoom die Parallaxe übernehmen lassen
-    heroBg.addEventListener('animationend', () => { heroBg.style.animation = 'none'; req(); }, { once: true });
+    if (heroBg) heroBg.addEventListener('animationend', () => { heroBg.style.animation = 'none'; req(); }, { once: true });
     frame();
   }
 

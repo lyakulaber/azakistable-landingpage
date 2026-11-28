@@ -411,3 +411,6 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
 .desk-cta { margin: 26px 0 24px; font-size: 17px; }
 .desk + .founder { padding-top: clamp(80px, 11vw, 160px) !important; }
 @media (max-width: 960px) { .desk { grid-template-columns: 1fr; } }
+
+/* Reihenfolge: erst Über mich, dann Schreibtisch */
+.founder + .desk { padding-top: clamp(80px, 11vw, 160px) !important; }

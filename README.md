@@ -15,3 +15,8 @@ ruby -run -e httpd . -p 8766
 ```
 
 Dann http://localhost:8766 öffnen.
+
+## Anmeldungen ins Management-Tool
+
+Anmeldungen landen in einem Google Sheet (Code: `google-apps-script.gs`, Anleitung oben in der Datei).
+Das Management-Tool holt sie unter **Community → Anmeldungen abrufen** ab (Verbindung unter Daten & Backup).

@@ -26,7 +26,7 @@ h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.035em; line-height:
 .btn { display: inline-flex; align-items: center; justify-content: center; font: 500 16px/1 var(--sans); letter-spacing: -0.02em; padding: 11px 18px; border-radius: 10px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, transform .2s; }
 .btn:hover { background: var(--ink); color: var(--white); }
 .btn:active { transform: scale(.98); }
-.btn-light { color: var(--white); border-color: var(--white); font-size: clamp(17px, 1.6vw, 22px); padding: 14px 20px; }
+.btn-light { color: var(--white); border-color: var(--white); font-size: 15px; padding: 9px 16px; }
 .btn-light:hover { background: var(--white); color: var(--green-deep); }
 .btn-dark { background: var(--ink); color: var(--white); border-color: var(--ink); border-radius: 999px; padding: 14px 26px; }
 .btn-dark:hover { background: #000; }
@@ -52,7 +52,7 @@ h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.035em; line-height:
 .hero-inner { position: relative; display: flex; flex-direction: column; align-items: center; }
 .hero-logo img { width: min(560px, 78vw); height: auto; filter: brightness(0) invert(1); margin-bottom: clamp(20px, 3vw, 36px); animation: rise 1.1s cubic-bezier(.2,.7,.2,1) both; }
 .hero-claim { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.2; letter-spacing: -0.02em; animation: rise 1.1s .15s cubic-bezier(.2,.7,.2,1) both; }
-.hero-tags { display: flex; gap: .55em; margin: 20px 0 clamp(28px, 3.5vw, 44px); font-family: var(--serif); font-weight: 300; font-size: clamp(26px, 2.9vw, 42px); letter-spacing: -0.02em; animation: rise 1.1s .3s cubic-bezier(.2,.7,.2,1) both; }
+.hero-tags { display: flex; gap: .55em; margin: 16px 0 clamp(24px, 3vw, 36px); font-family: var(--serif); font-weight: 300; font-size: clamp(19px, 1.8vw, 26px); letter-spacing: -0.02em; animation: rise 1.1s .3s cubic-bezier(.2,.7,.2,1) both; }
 .hero .btn { animation: rise 1.1s .45s cubic-bezier(.2,.7,.2,1) both; }
 .hero-foot { position: absolute; left: 0; right: 0; bottom: clamp(24px, 4vh, 44px); display: flex; justify-content: center; gap: 44px; font-family: var(--serif); font-weight: 300; font-size: clamp(18px, 1.8vw, 26px); letter-spacing: -0.02em; }
 .hero-foot a { text-decoration: none; opacity: .92; }

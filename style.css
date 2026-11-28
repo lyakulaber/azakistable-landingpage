@@ -364,3 +364,13 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
   .founder-img { max-width: 460px; }
   .mission-grid { grid-template-columns: 1fr; }
 }
+
+/* Unterseite: Zurück-Button & Foto */
+.page-intro { position: relative; }
+.back-link { position: absolute; left: var(--side); top: 0; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 999px; background: var(--grey); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; transition: background .4s var(--ease), color .4s var(--ease), transform .5s var(--ease); }
+.back-link svg { transition: transform .5s var(--ease); }
+.back-link:hover { background: var(--ink); color: var(--white); }
+.back-link:hover svg { transform: translateX(-4px); }
+.founder-img { aspect-ratio: 3 / 4; }
+.founder-img > img { object-position: 50% 30%; }
+@media (max-width: 760px) { .back-link { position: static; margin-bottom: 32px; } }

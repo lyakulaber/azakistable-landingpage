@@ -292,3 +292,7 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
   .nav-right { gap: 14px; }
   .nav-cta { padding: 8px 14px; font-size: 13px; }
 }
+
+/* Hero-Abstände: Text näher am Logo, Button weiter unten */
+.hero-logo img { margin-bottom: clamp(-22px, -1.4vw, -8px); }
+.hero-tags { margin: 12px 0 clamp(44px, 5.5vw, 80px); }

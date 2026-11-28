@@ -34,7 +34,48 @@
   const rv = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -8% 0px' });
-  $$('.reveal').forEach((el) => rv.observe(el));
+  // Geschwister nacheinander einblenden (Staffelung über --i)
+  $$('.reveal').forEach((el) => {
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+    el.style.setProperty('--i', Math.min(sibs.indexOf(el), 6));
+    rv.observe(el);
+  });
+  $$('.reveal-kids').forEach((el) => {
+    [...el.children].forEach((c, i) => c.style.setProperty('--i', i));
+    rv.observe(el);
+  });
+
+  // ---------- Parallaxe & Hero-Ausblenden ----------
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    const heroBg = $('.hero-bg');
+    const heroInner = $('.hero-inner');
+    const para = $$('[data-parallax] img');
+    let ticking = false;
+    const frame = () => {
+      ticking = false;
+      const h = hero.offsetHeight;
+      const y = Math.min(Math.max(window.scrollY, 0), h);
+      {
+        const p = y / h;
+        heroBg.style.transform = `translateY(${y * 0.35}px)`;
+        heroInner.style.transform = `translateY(${y * 0.18}px)`;
+        heroInner.style.opacity = String(Math.max(0, 1 - p * 1.6));
+      }
+      para.forEach((img) => {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const prog = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; // -1 … 1
+        img.style.setProperty('--py', `${(prog * -6).toFixed(2)}%`);
+      });
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    // erst nach dem Intro-Zoom die Parallaxe übernehmen lassen
+    heroBg.addEventListener('animationend', () => { heroBg.style.animation = 'none'; req(); }, { once: true });
+    frame();
+  }
 
   // ---------- Formulare ----------
   const tpl = $('#formTpl');

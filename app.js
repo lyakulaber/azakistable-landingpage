@@ -58,7 +58,7 @@
       const y = Math.min(Math.max(window.scrollY, 0), h);
       {
         const p = y / h;
-        heroBg.style.transform = `translateY(${y * 0.35}px)`;
+        heroBg.style.transform = `translateY(${y * 0.12}px)`;
         heroInner.style.transform = `translateY(${y * 0.18}px)`;
         heroInner.style.opacity = String(Math.max(0, 1 - p * 1.6));
       }

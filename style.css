@@ -388,3 +388,9 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
 .values li { background: none; padding: 0; font-size: clamp(28px, 3.4vw, 50px); line-height: 1.25; letter-spacing: -0.025em; }
 .values li:not(:last-child)::after { content: "·"; margin: 0 .35em; color: var(--green); }
 @media (max-width: 760px) { .mission-card { grid-template-columns: 1fr; gap: 10px; } }
+
+/* Foto höher, Unterschrift handschriftlich in Schwarz */
+@font-face { font-family: "Rose Atelier"; src: url("assets/fonts/The-Rose-Atelier.otf") format("opentype"); font-display: swap; }
+.founder-img { aspect-ratio: 2 / 3; }
+.founder-img > img { object-position: 50% 25%; }
+.signature { font-family: "Rose Atelier", var(--serif); font-style: normal; font-size: clamp(44px, 4.6vw, 64px); line-height: 1; color: var(--ink); margin-top: 32px; letter-spacing: 0; }

@@ -6,5 +6,5 @@
 // Solange endpoint leer ist, zeigt das Formular einen Hinweis statt die Anmeldung zu verschicken.
 window.AZAKI_CONFIG = {
   endpoint: "",
-  mode: "json",
+  mode: "no-cors",
 };

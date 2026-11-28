@@ -308,3 +308,14 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
 /* Hero-Block etwas tiefer */
 .hero-inner { margin-top: clamp(48px, 11vh, 130px); }
 @media (max-width: 760px) { .hero-inner { margin-top: clamp(24px, 6vh, 60px); } }
+
+/* Satz unter der Galerie */
+.vibe { text-align: center; margin-top: clamp(56px, 7vw, 96px); }
+.vibe p { margin: 0 0 24px; font-size: clamp(26px, 3vw, 42px); line-height: 1.2; }
+
+/* Mittlere Breiten: Logo links statt mittig, damit es die Links nicht überdeckt */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .nav-logo { left: var(--side); transform: translateY(-50%); }
+  .nav-logo img { height: 46px; }
+  .nav.solid .nav-claim { visibility: hidden; }
+}

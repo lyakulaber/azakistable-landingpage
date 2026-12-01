@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="assets/favicon-dark-a.png" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" href="assets/favicon-light-a.png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="assets/favicon-dark-a.png">
-<link rel="stylesheet" href="style.css?v=1796151633">
+<link rel="stylesheet" href="style.css?v=1796152780">
 </head>
 <body>
 
@@ -155,9 +155,6 @@
 
 <!-- Form template (wird in beide Formulare eingesetzt) -->
 <template id="formTpl">
-  <ol class="wiz-progress" aria-label="Schritte">
-    <li class="on"><span class="sr-only">Schritt 1 von 2</span></li><li><span class="sr-only">Schritt 2 von 2</span></li>
-  </ol>
   <div class="wiz-step" data-step="1">
     <div class="form-fields">
       <label class="field">
@@ -192,7 +189,11 @@
       <label><input type="checkbox" name="field" value="wine"><span>wine</span></label>
       <label><input type="checkbox" name="field" value="coffee"><span>coffee</span></label>
     </fieldset>
-    <button class="btn btn-dark wiz-next" type="button">Weiter</button>
+    <div class="wiz-actions">
+      <span></span>
+      <ol class="wiz-progress"><li class="on"><span class="sr-only">Schritt 1 von 2</span></li><li></li></ol>
+      <button class="btn btn-dark wiz-next" type="button">Weiter</button>
+    </div>
   </div>
   <div class="wiz-step" data-step="2" hidden>
     <fieldset class="formats-pick">
@@ -211,13 +212,14 @@
     <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="wiz-actions">
       <button class="wiz-back" type="button">Zurück</button>
+      <ol class="wiz-progress"><li class="on"></li><li class="on"><span class="sr-only">Schritt 2 von 2</span></li></ol>
       <button class="btn btn-dark" type="submit">Anmelden</button>
     </div>
   </div>
   <p class="form-msg" role="status" aria-live="polite"></p>
 </template>
 
-<script src="config.js?v=1796151633"></script>
-<script src="app.js?v=1796151633"></script>
+<script src="config.js?v=1796152780"></script>
+<script src="app.js?v=1796152780"></script>
 </body>
 </html>

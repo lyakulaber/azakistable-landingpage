@@ -795,3 +795,6 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 /* Alle Buttons pillenförmig */
 .btn, .btn-light, .btn-dark { border-radius: 999px; }
 .btn::before { border-radius: 999px; }
+
+/* Hero: Claim & Tags etwas tiefer unter dem Logo */
+.hero-rest { margin-top: clamp(14px, 2vw, 30px); }

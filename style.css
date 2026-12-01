@@ -634,3 +634,18 @@ p.serif { font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em; }
 .faq-item summary:hover .faq-icon { background: #dcdcd7; }
 .faq-item[open] summary:hover .faq-icon { background: #45453f; }
 @media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } .faq .section-head { position: static; } }
+
+/* ---------- Instagram ---------- */
+.insta { background: var(--paper); padding-bottom: clamp(40px, 5vw, 72px) !important; }
+.insta-head { max-width: 1320px; margin: 0 auto clamp(24px, 3vw, 40px); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.insta-sub { margin: 12px 0 0; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.55; color: var(--muted); max-width: 30em; }
+.ig-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.ig-tile { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 14px; background: var(--grey); transition: opacity 1.1s var(--ease), transform .6s var(--ease), filter 1.1s var(--ease); }
+.ig-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s var(--ease); }
+.ig-over { position: absolute; inset: 0; display: grid; place-items: center; color: var(--white); background: rgba(29,29,27,.32); opacity: 0; transition: opacity .4s var(--ease); }
+.ig-tile:hover img { transform: scale(1.06); }
+.ig-tile:hover .ig-over { opacity: 1; }
+@media (max-width: 860px) { .ig-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* Startseite: Upcoming näher an About */
+main:not(.subpage) #upcoming { padding-top: clamp(16px, 2.5vw, 40px); }

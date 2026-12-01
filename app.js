@@ -49,9 +49,22 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {
     const heroBg = $('.hero-bg');
-    const heroInner = $('.hero-inner');
+    const heroLogo = $('.hero-logo');
+    const navLogoImg = $('.nav-logo img');
+    const heroRest = hero ? $$('.hero-rest') : [];
     const para = $$('[data-parallax] > img');
     let ticking = false;
+    // Startposition des Hero-Logos (Dokument-Koordinaten, ohne Transform)
+    let logoStart = null;
+    const measureLogo = () => {
+      if (!heroLogo) return;
+      const t = heroLogo.style.transform;
+      heroLogo.style.transform = 'none';
+      const r = heroLogo.getBoundingClientRect();
+      logoStart = { cx: r.left + r.width / 2, cy: r.top + scrollY + r.height / 2, h: r.height };
+      heroLogo.style.transform = t;
+    };
+    const ease = (t) => t * t * (3 - 2 * t);
     const frame = () => {
       ticking = false;
       if (hero) {
@@ -59,8 +72,25 @@
         const y = Math.min(Math.max(window.scrollY, 0), h);
         const p = y / h;
         heroBg.style.transform = `translateY(${y * 0.12}px)`;
-        heroInner.style.transform = `translateY(${y * 0.18}px)`;
-        heroInner.style.opacity = String(Math.max(0, 1 - p * 1.6));
+        heroRest.forEach((el) => {
+          el.style.transform = `translateY(${y * 0.18}px)`;
+          el.style.opacity = String(Math.max(0, 1 - p * 3.2));
+        });
+        // Logo wird beim Scrollen kleiner und wandert ins Menü
+        if (heroLogo && navLogoImg && logoStart) {
+          const k = Math.min(1, Math.max(0, window.scrollY / (h * 0.5)));
+          const e = ease(k);
+          const tr = navLogoImg.getBoundingClientRect();
+          const tCx = tr.left + tr.width / 2, tCy = tr.top + tr.height / 2;
+          const s = 1 + (tr.height / logoStart.h - 1) * e;
+          const cx = logoStart.cx + (tCx - logoStart.cx) * e;
+          const cy = logoStart.cy + (tCy - logoStart.cy) * e; // Ziel in Viewport-Koordinaten
+          const nowCy = logoStart.cy - window.scrollY; // natürliche Lage beim aktuellen Scroll
+          heroLogo.style.transform = `translate(${cx - logoStart.cx}px, ${cy - nowCy}px) scale(${s})`;
+          const docked = k >= 1;
+          heroLogo.style.opacity = docked ? '0' : '1';
+          nav.classList.toggle('logo-docked', docked);
+        }
       }
       para.forEach((img) => {
         const r = img.parentElement.getBoundingClientRect();
@@ -71,7 +101,12 @@
     };
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
     window.addEventListener('scroll', req, { passive: true });
-    window.addEventListener('resize', req);
+    window.addEventListener('resize', () => { measureLogo(); req(); });
+    // Logo-Position nach Intro-Animation & Schriftladen messen
+    measureLogo();
+    window.addEventListener('load', () => { measureLogo(); req(); });
+    const logoImg = heroLogo && $('img', heroLogo);
+    if (logoImg) logoImg.addEventListener('animationend', () => { measureLogo(); req(); });
     // erst nach dem Intro-Zoom die Parallaxe übernehmen lassen
     if (heroBg) heroBg.addEventListener('animationend', () => { heroBg.style.animation = 'none'; req(); }, { once: true });
     frame();
@@ -168,6 +203,12 @@
   }
 
   function error(msg, text) { msg.className = 'form-msg error'; msg.textContent = text; }
+
+  // ---------- FAQ: immer nur eine Frage offen ----------
+  const faqs = $$('.faq-item');
+  faqs.forEach((d) => d.addEventListener('toggle', () => {
+    if (d.open) faqs.forEach((o) => { if (o !== d && o.open) o.open = false; });
+  }));
 
   // ---------- Dialog ----------
   const dlg = $('#signupDialog');

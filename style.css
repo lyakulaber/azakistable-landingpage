@@ -625,4 +625,12 @@ p.serif { font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em; }
 .subpage .upcoming { padding-top: 0; }
 
 /* Abschluss-Zitat größer */
-.about-quote { font-size: clamp(40px, 5.4vw, 80px); line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 28px; }
+.signup-inner > p.about-quote { font-size: clamp(40px, 5.4vw, 80px); line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 28px; }
+
+/* FAQ: zweispaltig (Titel links, Fragen rechts), Hover grau statt grün */
+.faq-wrap { max-width: 1180px; display: grid; grid-template-columns: minmax(220px, 1fr) 1.7fr; gap: clamp(28px, 6vw, 96px); align-items: start; }
+.faq .section-head { text-align: left; margin: 0; position: sticky; top: 110px; }
+.faq-item summary:hover { color: #6b6b66; }
+.faq-item summary:hover .faq-icon { background: #dcdcd7; }
+.faq-item[open] summary:hover .faq-icon { background: #45453f; }
+@media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } .faq .section-head { position: static; } }

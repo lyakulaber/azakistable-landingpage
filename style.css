@@ -668,3 +668,83 @@ main:not(.subpage) #upcoming { padding-top: clamp(16px, 2.5vw, 40px); }
 .ig-follow:hover { background: #dcdcd7; box-shadow: none; }
 .ig-ico { background: var(--white); color: var(--ink); }
 .ig-label small { color: var(--muted); }
+
+/* =========================================================
+   Einheitliches Raster: gleiche Ränder links & rechts überall
+   ========================================================= */
+:root {
+  --side: clamp(20px, 4.5vw, 64px);
+  --content: 1320px;
+  /* Abstand bis zur Inhaltskante – auf großen Bildschirmen wächst er mit */
+  --gutter: max(var(--side), calc((100vw - var(--content)) / 2));
+}
+html, body { overflow-x: clip; }
+
+/* Menü, Footer, Zurück-Buttons an derselben Kante wie die Inhalte */
+.nav, .foot, .legal-head { padding-left: var(--gutter); padding-right: var(--gutter); }
+.page-intro .back-link, .legal-head .back-link { left: var(--gutter); }
+
+/* Alle Sektionen: symmetrischer Seitenrand */
+section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
+.about { max-width: calc(var(--content) + 2 * var(--side)); padding-left: var(--side) !important; padding-right: var(--side) !important; }
+
+/* Alle Inhaltsblöcke auf dieselbe Breite */
+.gallery, .steps, .founder, .desk, .mission-grid, .event-cards,
+.up-grid, .upcoming .section-head, .comm-story-inner, .comm-points,
+.faq-wrap, .insta-head, .ig-grid { max-width: var(--content); margin-left: auto; margin-right: auto; }
+.insta-head { margin-bottom: clamp(24px, 3vw, 40px); }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .ig-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Handy ---------- */
+@media (max-width: 640px) {
+  section:not(.hero) { padding-top: 72px; padding-bottom: 72px; }
+  .steps, .up-grid, .comm-points { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .ig-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .insta-head { flex-direction: column; align-items: flex-start; }
+  .faq-a { padding-right: 0; }
+  .foot { flex-direction: column; text-align: center; }
+  .foot-links { flex-wrap: wrap; justify-content: center; gap: 16px 24px; }
+}
+
+/* Schwarze Buttons: Hover etwas heller statt grün/schwarz – überall */
+:root { --ink-hover: #45453f; }
+.btn { --fill: var(--ink-hover); }
+.btn:hover { border-color: var(--ink-hover); }
+.btn-dark { --fill: var(--ink-hover); }
+.btn-light { --fill: var(--white); }
+.btn-light:hover { border-color: var(--white); }
+.nav.solid .nav-cta::before { background: var(--ink-hover); }
+.nav.solid .nav-cta:hover { border-color: var(--ink-hover); }
+.wiz-actions .btn-dark:hover, .wiz-step .btn-dark:hover { border-color: var(--ink-hover); }
+
+/* Tablet-Menü: nichts umbrechen */
+.nav-links a, .nav-cta { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 1180px) {
+  .nav-links { gap: clamp(14px, 2vw, 28px); font-size: 14px; }
+  .nav-right { gap: clamp(14px, 2vw, 28px); }
+  .nav-claim { display: none; }
+}
+
+/* Hero-Logo → Menü-Logo beim Scrollen */
+.hero-logo { transform-origin: 50% 50%; will-change: transform; }
+.nav-logo { transition: none; }
+.nav-logo img { transition: filter .45s var(--ease); }
+.nav.logo-docked .nav-logo { opacity: 1; pointer-events: auto; }
+.nav:not(.solid) .nav-logo img { filter: brightness(0) invert(1); }
+
+/* Wizard-Schritte dezent: zwei feine Linien statt beschrifteter Punkte */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wiz-progress { gap: 6px; width: 72px; margin: 0 auto 2px; }
+.wiz-progress li { flex: 1; height: 3px; border-radius: 3px; background: var(--grey); padding: 0; transition: background .5s var(--ease); }
+.wiz-progress li + li::before { content: none; }
+.wiz-progress li.on { background: var(--ink); }
+.signup .wiz-progress { margin-left: 0; }
+.hero-rest { display: flex; flex-direction: column; align-items: center; will-change: transform, opacity; }
+/* angedocktes Logo: Text-Claim links ausblenden, damit nichts überlappt */
+.nav-claim { transition: opacity .35s var(--ease); }
+.nav.logo-docked .nav-claim { opacity: 0; pointer-events: none; }

@@ -450,3 +450,6 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
   .legal-logo img { height: 48px; }
 }
 .legal-main section { padding: 0 !important; margin-bottom: 32px; }
+
+/* Formular: zwei Chip-Gruppen (Bereich + Interessen) */
+.interests + .interests { margin-top: 18px; }

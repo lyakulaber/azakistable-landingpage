@@ -131,7 +131,6 @@
   function go(form, n) {
     form.dataset.step = String(n);
     $$('.wiz-step', form).forEach((st) => { st.hidden = st.dataset.step !== String(n); });
-    $$('.wiz-progress li', form).forEach((li, i) => { li.classList.toggle('on', i < n); });
     const msg = $('.form-msg', form); msg.className = 'form-msg'; msg.textContent = '';
     const step = $(`.wiz-step[data-step="${n}"]`, form);
     step.classList.remove('wiz-in'); void step.offsetWidth; step.classList.add('wiz-in');
@@ -192,7 +191,7 @@
       }
       const name = (form.elements.name.value || '').trim();
       form.classList.add('done');
-      $('.wiz-progress', form).hidden = true;
+
       msg.textContent = `Danke${name ? ', ' + name : ''}! Du stehst auf der Liste – wir sehen uns am Tisch.`;
     } catch (err) {
       error(msg, 'Das hat leider nicht geklappt. Bitte versuche es noch einmal.');

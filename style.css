@@ -538,3 +538,8 @@ p.serif { font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em; }
 
 /* Newsletter-Sektion: Einleitungstext etwas kleiner */
 .signup-inner > p.serif { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.55; }
+
+/* Mission & Vision: kleiner und näher an den Abschnitt davor */
+.subpage .mission { padding-top: clamp(8px, 1.5vw, 24px); }
+.mission-card { padding: clamp(18px, 2.4vw, 34px) 0; }
+.mission-card p { font-size: clamp(21px, 2.1vw, 30px); line-height: 1.3; }

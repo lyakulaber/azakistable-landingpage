@@ -612,3 +612,7 @@ p.serif { font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em; }
 
 /* Upcoming: Einleitung etwas größer */
 .section-head p.up-intro { font-size: clamp(16px, 1.35vw, 18px); max-width: 34em; }
+
+/* Rollen-Chips: Hover grau statt grün */
+.roles.in li:hover { background: #dcdcd7; color: var(--ink); }
+.roles.in li:last-child:hover { background: #45453f; color: var(--white); }

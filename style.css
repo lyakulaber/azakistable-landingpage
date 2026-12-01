@@ -649,3 +649,13 @@ p.serif { font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em; }
 
 /* Startseite: Upcoming näher an About */
 main:not(.subpage) #upcoming { padding-top: clamp(16px, 2.5vw, 40px); }
+
+/* Instagram-Folgen-Button */
+.ig-follow { display: inline-flex; align-items: center; gap: 14px; padding: 8px 20px 8px 8px; border-radius: 999px; background: var(--ink); color: var(--white); text-decoration: none; transition: background .4s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease); }
+.ig-follow:hover { background: #2f2f2c; transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgba(29,29,27,.6); }
+.ig-ico { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #f2c87a 0%, #e0766a 45%, #b45b9a 75%, #6f6bc4 100%); color: var(--white); transition: transform .5s var(--ease); }
+.ig-follow:hover .ig-ico { transform: rotate(-10deg) scale(1.05); }
+.ig-label { display: flex; flex-direction: column; line-height: 1.15; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+.ig-label small { font-size: 12px; font-weight: 400; color: rgba(255,255,255,.65); letter-spacing: 0; }
+.ig-arrow { margin-left: 4px; transition: transform .4s var(--ease); }
+.ig-follow:hover .ig-arrow { transform: translate(3px, -3px); }

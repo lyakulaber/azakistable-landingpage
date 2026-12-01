@@ -748,3 +748,11 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 /* angedocktes Logo: Text-Claim links ausblenden, damit nichts überlappt */
 .nav-claim { transition: opacity .35s var(--ease); }
 .nav.logo-docked .nav-claim { opacity: 0; pointer-events: none; }
+
+/* Menü etwas weiter auseinander */
+.nav-links { gap: clamp(28px, 3.4vw, 60px); }
+.nav-right { gap: clamp(28px, 3.4vw, 60px); }
+@media (min-width: 761px) and (max-width: 1180px) {
+  .nav-links, .nav-right { gap: clamp(20px, 2.6vw, 34px); }
+}
+@media (max-width: 760px) { .nav-links { gap: 4px; } .nav-right { gap: 14px; } }

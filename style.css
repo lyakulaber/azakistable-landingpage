@@ -616,3 +616,7 @@ p.serif { font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em; }
 /* Rollen-Chips: Hover grau statt grün */
 .roles.in li:hover { background: #dcdcd7; color: var(--ink); }
 .roles.in li:last-child:hover { background: #45453f; color: var(--white); }
+
+/* Kleine Überschriften (Eyebrows) grau statt grün */
+.eyebrow, .mission-card h3 { color: #8a8a84; }
+.eyebrow.light { color: rgba(255, 255, 255, .85); }

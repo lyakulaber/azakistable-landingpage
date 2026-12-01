@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="assets/favicon-dark-a.png">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796147586">
+<link rel="stylesheet" href="style.css?v=1796147852">
 </head>
 <body>
 
@@ -144,72 +144,71 @@
 
 <!-- Form template (wird in beide Formulare eingesetzt) -->
 <template id="formTpl">
-  <div class="form-fields">
-    <label class="field">
-      <span>Vorname</span>
-      <input type="text" name="name" autocomplete="given-name" placeholder="Dein Vorname">
-    </label>
-    <label class="field">
-      <span>E-Mail *</span>
-      <input type="email" name="email" autocomplete="email" placeholder="name@beispiel.de" required>
-    </label>
+  <ol class="wiz-progress" aria-label="Schritte">
+    <li class="on"><span>1</span>Über dich</li>
+    <li><span>2</span>Deine Interessen</li>
+  </ol>
+  <div class="wiz-step" data-step="1">
+    <div class="form-fields">
+      <label class="field">
+        <span>Vorname</span>
+        <input type="text" name="name" autocomplete="given-name" placeholder="Dein Vorname">
+      </label>
+      <label class="field">
+        <span>E-Mail *</span>
+        <input type="email" name="email" autocomplete="email" placeholder="name@beispiel.de" required>
+      </label>
+    </div>
+    <fieldset class="interests interests-role">
+      <legend>Dieser Bereich beschreibt mich am besten</legend>
+      <label><input type="checkbox" name="field" value="books"><span>books</span></label>
+      <label><input type="checkbox" name="field" value="food"><span>food</span></label>
+      <label><input type="checkbox" name="field" value="art"><span>art</span></label>
+      <label><input type="checkbox" name="field" value="culture"><span>culture</span></label>
+      <label><input type="checkbox" name="field" value="movies"><span>movies</span></label>
+      <label><input type="checkbox" name="field" value="music"><span>music</span></label>
+      <label><input type="checkbox" name="field" value="design"><span>design</span></label>
+      <label><input type="checkbox" name="field" value="fashion"><span>fashion</span></label>
+      <label><input type="checkbox" name="field" value="photography"><span>photography</span></label>
+      <label><input type="checkbox" name="field" value="dance"><span>dance</span></label>
+      <label><input type="checkbox" name="field" value="theatre"><span>theatre</span></label>
+      <label><input type="checkbox" name="field" value="writing"><span>writing</span></label>
+      <label><input type="checkbox" name="field" value="poetry"><span>poetry</span></label>
+      <label><input type="checkbox" name="field" value="crafts"><span>crafts</span></label>
+      <label><input type="checkbox" name="field" value="ceramics"><span>ceramics</span></label>
+      <label><input type="checkbox" name="field" value="architecture"><span>architecture</span></label>
+      <label><input type="checkbox" name="field" value="interior"><span>interior</span></label>
+      <label><input type="checkbox" name="field" value="flowers"><span>flowers</span></label>
+      <label><input type="checkbox" name="field" value="wine"><span>wine</span></label>
+      <label><input type="checkbox" name="field" value="coffee"><span>coffee</span></label>
+    </fieldset>
+    <button class="btn btn-dark wiz-next" type="button">Weiter</button>
   </div>
-  <fieldset class="interests interests-role">
-    <legend>Dieser Bereich beschreibt mich am besten</legend>
-    <label><input type="checkbox" name="field" value="books"><span>books</span></label>
-    <label><input type="checkbox" name="field" value="food"><span>food</span></label>
-    <label><input type="checkbox" name="field" value="art"><span>art</span></label>
-    <label><input type="checkbox" name="field" value="culture"><span>culture</span></label>
-    <label><input type="checkbox" name="field" value="movies"><span>movies</span></label>
-    <label><input type="checkbox" name="field" value="music"><span>music</span></label>
-    <label><input type="checkbox" name="field" value="design"><span>design</span></label>
-    <label><input type="checkbox" name="field" value="fashion"><span>fashion</span></label>
-    <label><input type="checkbox" name="field" value="photography"><span>photography</span></label>
-    <label><input type="checkbox" name="field" value="dance"><span>dance</span></label>
-    <label><input type="checkbox" name="field" value="theatre"><span>theatre</span></label>
-    <label><input type="checkbox" name="field" value="writing"><span>writing</span></label>
-    <label><input type="checkbox" name="field" value="poetry"><span>poetry</span></label>
-    <label><input type="checkbox" name="field" value="crafts"><span>crafts</span></label>
-    <label><input type="checkbox" name="field" value="ceramics"><span>ceramics</span></label>
-    <label><input type="checkbox" name="field" value="architecture"><span>architecture</span></label>
-    <label><input type="checkbox" name="field" value="interior"><span>interior</span></label>
-    <label><input type="checkbox" name="field" value="flowers"><span>flowers</span></label>
-    <label><input type="checkbox" name="field" value="wine"><span>wine</span></label>
-    <label><input type="checkbox" name="field" value="coffee"><span>coffee</span></label>
-  </fieldset>
-  <fieldset class="interests">
-    <legend>Ich habe Interesse an</legend>
-    <label><input type="checkbox" name="interests" value="books"><span>books</span></label>
-    <label><input type="checkbox" name="interests" value="food"><span>food</span></label>
-    <label><input type="checkbox" name="interests" value="art"><span>art</span></label>
-    <label><input type="checkbox" name="interests" value="culture"><span>culture</span></label>
-    <label><input type="checkbox" name="interests" value="movies"><span>movies</span></label>
-    <label><input type="checkbox" name="interests" value="music"><span>music</span></label>
-    <label><input type="checkbox" name="interests" value="design"><span>design</span></label>
-    <label><input type="checkbox" name="interests" value="fashion"><span>fashion</span></label>
-    <label><input type="checkbox" name="interests" value="photography"><span>photography</span></label>
-    <label><input type="checkbox" name="interests" value="dance"><span>dance</span></label>
-    <label><input type="checkbox" name="interests" value="theatre"><span>theatre</span></label>
-    <label><input type="checkbox" name="interests" value="writing"><span>writing</span></label>
-    <label><input type="checkbox" name="interests" value="poetry"><span>poetry</span></label>
-    <label><input type="checkbox" name="interests" value="crafts"><span>crafts</span></label>
-    <label><input type="checkbox" name="interests" value="ceramics"><span>ceramics</span></label>
-    <label><input type="checkbox" name="interests" value="architecture"><span>architecture</span></label>
-    <label><input type="checkbox" name="interests" value="interior"><span>interior</span></label>
-    <label><input type="checkbox" name="interests" value="flowers"><span>flowers</span></label>
-    <label><input type="checkbox" name="interests" value="wine"><span>wine</span></label>
-    <label><input type="checkbox" name="interests" value="coffee"><span>coffee</span></label>
-  </fieldset>
-  <label class="consent">
-    <input type="checkbox" name="consent" value="ja" required>
-    <span>Ich möchte den Newsletter von Azakï’s Table erhalten und habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen. Abmeldung jederzeit möglich.</span>
-  </label>
-  <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="btn btn-dark" type="submit">Anmelden</button>
+  <div class="wiz-step" data-step="2" hidden>
+    <fieldset class="formats-pick">
+      <legend>Ich habe Interesse an</legend>
+      <p class="formats-hint">Wähle die Veranstaltungsreihen, bei denen du dabei sein möchtest – so wissen wir, was wir als Nächstes planen.</p>
+      <label class="format-opt"><input type="checkbox" name="interests" value="Table Talk"><span><strong>Table Talk</strong><small>Impulse von Kreativen, danach ein offenes Gespräch am Tisch</small></span></label>
+      <label class="format-opt"><input type="checkbox" name="interests" value="Book Club &amp; Matcha"><span><strong>Book Club &amp; Matcha</strong><small>Ein Buch, ein Sonntagvormittag, viele Perspektiven</small></span></label>
+      <label class="format-opt"><input type="checkbox" name="interests" value="Supper Club"><span><strong>Supper Club</strong><small>Ein langer Tisch, mehrere Gänge, neue Menschen</small></span></label>
+      <label class="format-opt"><input type="checkbox" name="interests" value="Movie Club"><span><strong>Movie Club</strong><small>Ein Film an der langen Tafel und danach ein langes Gespräch</small></span></label>
+      <label class="format-opt"><input type="checkbox" name="interests" value="Journal Night"><span><strong>Journal Night</strong><small>Kerzenlicht, Tee und zusammen schreiben</small></span></label>
+      <label class="format-opt"><input type="checkbox" name="interests" value="Workshops"><span><strong>Workshops</strong><small>Selbst kreativ werden, z. B. Flowers oder Ceramics</small></span></label>
+    </fieldset>
+    <label class="consent">
+      <input type="checkbox" name="consent" value="ja" required>
+      <span>Ich möchte den Newsletter von Azakï’s Table erhalten und habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen. Abmeldung jederzeit möglich.</span>
+    </label>
+    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="wiz-actions">
+      <button class="wiz-back" type="button">Zurück</button>
+      <button class="btn btn-dark" type="submit">Anmelden</button>
+    </div>
+  </div>
   <p class="form-msg" role="status" aria-live="polite"></p>
 </template>
 
-<script src="config.js?v=1796147586"></script>
-<script src="app.js?v=1796147586"></script>
+<script src="config.js?v=1796147852"></script>
+<script src="app.js?v=1796147852"></script>
 </body>
 </html>

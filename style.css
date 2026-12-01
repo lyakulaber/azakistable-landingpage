@@ -798,3 +798,6 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 
 /* Hero: Claim & Tags etwas tiefer unter dem Logo */
 .hero-rest { margin-top: clamp(14px, 2vw, 30px); }
+
+/* Wizard-Balken unten mittig */
+.signup-form .wiz-progress, .signup .wiz-progress { order: 10; margin: 6px auto 0; }

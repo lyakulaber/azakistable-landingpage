@@ -662,3 +662,9 @@ main:not(.subpage) #upcoming { padding-top: clamp(16px, 2.5vw, 40px); }
 
 /* Insta-Kacheln im Hochformat wie im Feed */
 .ig-tile { aspect-ratio: 4 / 5; }
+
+/* Instagram-Button in Grau */
+.ig-follow { background: var(--grey); color: var(--ink); }
+.ig-follow:hover { background: #dcdcd7; box-shadow: none; }
+.ig-ico { background: var(--white); color: var(--ink); }
+.ig-label small { color: var(--muted); }

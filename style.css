@@ -791,3 +791,7 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 /* "Gegründet von": Text oben am Foto ausrichten */
 .founder:not(.about-meaning) { align-items: start; }
 .founder:not(.about-meaning) .founder-text h2 { margin-top: 0; }
+
+/* Alle Buttons pillenförmig */
+.btn, .btn-light, .btn-dark { border-radius: 999px; }
+.btn::before { border-radius: 999px; }

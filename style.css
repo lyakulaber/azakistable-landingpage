@@ -535,3 +535,6 @@ p.serif { font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em; }
 /* Newsletter-Buttons: Hover etwas heller als Schwarz statt grün */
 .signup-form .btn-dark { --fill: #45453f; }
 .signup-form .btn-dark:hover { border-color: #45453f; }
+
+/* Newsletter-Sektion: Einleitungstext etwas kleiner */
+.signup-inner > p.serif { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.55; }

@@ -453,3 +453,8 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
 
 /* Formular: zwei Chip-Gruppen (Bereich + Interessen) */
 .interests + .interests { margin-top: 18px; }
+
+/* About: "Ein Platz für alle" mit Tafel-Bild */
+.about-meaning .founder-img { aspect-ratio: 4 / 5; }
+.about-meaning .founder-img > img { object-position: 50% 50%; }
+.about-meaning h2 { max-width: 14em; }

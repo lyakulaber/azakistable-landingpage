@@ -659,3 +659,6 @@ main:not(.subpage) #upcoming { padding-top: clamp(16px, 2.5vw, 40px); }
 .ig-label small { font-size: 12px; font-weight: 400; color: rgba(255,255,255,.65); letter-spacing: 0; }
 .ig-arrow { margin-left: 4px; transition: transform .4s var(--ease); }
 .ig-follow:hover .ig-arrow { transform: translate(3px, -3px); }
+
+/* Insta-Kacheln im Hochformat wie im Feed */
+.ig-tile { aspect-ratio: 4 / 5; }

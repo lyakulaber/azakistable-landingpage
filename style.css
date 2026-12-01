@@ -623,3 +623,6 @@ p.serif { font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em; }
 
 /* Upcoming-Events-Seite: Cards direkt unter dem Intro */
 .subpage .upcoming { padding-top: 0; }
+
+/* Abschluss-Zitat größer */
+.about-quote { font-size: clamp(40px, 5.4vw, 80px); line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 28px; }

@@ -834,3 +834,9 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 /* Schatten auch für die "Was dich erwartet"-Cards */
 .step { box-shadow: var(--card-shadow); transition: transform .25s var(--ease), box-shadow .25s var(--ease), opacity 1.1s var(--ease), filter 1.1s var(--ease); }
 .reveal-kids.in > .step:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+
+/* Card-Schatten im Normalzustand deutlicher */
+:root {
+  --card-shadow: 0 1px 2px rgba(14, 10, 6, .06), 0 6px 16px -6px rgba(14, 10, 6, .10), 0 24px 48px -20px rgba(14, 10, 6, .22);
+  --card-shadow-hover: 0 2px 4px rgba(14, 10, 6, .07), 0 10px 24px -8px rgba(14, 10, 6, .14), 0 34px 64px -24px rgba(14, 10, 6, .32);
+}

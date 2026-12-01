@@ -501,3 +501,24 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
 
 /* About-Intro: mehr Luft nach unten */
 .page-intro { padding-bottom: clamp(90px, 11vw, 170px) !important; }
+
+/* ---------- Typografie wie unfuture: Geist + Instrument Serif (selbst gehostet, OFL) ---------- */
+@font-face { font-family: "Geist"; src: url("assets/fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+:root {
+  --sans: "Geist", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+/* Überschriften: Instrument Serif, leicht, eng */
+h1, h2, h3, .modal h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; line-height: 1.02; }
+h1 em, h2 em, h3 em { font-style: italic; }
+.serif, .hero-claim, .hero-tags, .hero-foot, .about-quote, .legal-main p { font-weight: 400; letter-spacing: -0.005em; }
+/* Fließtext: Geist (wie bei unfuture) */
+p.serif { font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em; }
+.founder-text p.serif, .desk-text p.serif { font-size: clamp(17px, 1.35vw, 19px); line-height: 1.6; color: #3a3a37; }
+.page-intro p.serif { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; }
+.legal-main p { font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+.formats-hint { font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+/* UI: Geist */
+.nav a, .btn, .nav-cta, .field input, .back-link { font-family: var(--sans); letter-spacing: -0.01em; }

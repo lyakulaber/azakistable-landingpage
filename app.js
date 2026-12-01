@@ -172,6 +172,9 @@
   // ---------- Dialog ----------
   const dlg = $('#signupDialog');
   $$('[data-open-signup]').forEach((b) => b.addEventListener('click', () => {
+    // "Ich bin interessiert" an einem Event: dieses Event im Schritt 2 vorauswählen
+    const pick = b.dataset.interest;
+    if (pick) $$('input[name="interests"]', dlg).forEach((i) => { if (i.value === pick) i.checked = true; });
     if (typeof dlg.showModal === 'function') { dlg.showModal(); setTimeout(() => $('input[name="name"]', dlg).focus(), 50); }
     else location.hash = '#newsletter';
   }));

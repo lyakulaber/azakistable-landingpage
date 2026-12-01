@@ -609,3 +609,6 @@ p.serif { font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em; }
 .up-img { aspect-ratio: 4 / 4.2; }
 @media (max-width: 1000px) { .up-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .up-grid { grid-template-columns: 1fr; } .up-img { aspect-ratio: 4 / 3; } }
+
+/* Upcoming: Einleitung etwas größer */
+.section-head p.up-intro { font-size: clamp(16px, 1.35vw, 18px); max-width: 34em; }

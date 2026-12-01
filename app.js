@@ -82,9 +82,36 @@
   $$('.signup-form').forEach((form, i) => {
     form.appendChild(tpl.content.cloneNode(true));
     // eindeutige IDs nicht nötig (Labels umschließen Inputs)
-    form.addEventListener('submit', (e) => submit(e, form));
+  form.addEventListener('submit', (e) => {
+    if (form.dataset.step !== '2') { e.preventDefault(); return next(form); } // Enter in Schritt 1 = Weiter
+    submit(e, form);
+  });
+  $('.wiz-next', form).addEventListener('click', () => next(form));
+  $('.wiz-back', form).addEventListener('click', () => go(form, 1));
+  form.dataset.step = '1';
     form.addEventListener('input', (e) => { if (e.target.name === 'email') e.target.removeAttribute('aria-invalid'); if (e.target.name === 'consent') $('.consent', form).classList.remove('invalid'); });
   });
+
+  // ---------- Wizard: 1 Über dich → 2 Interessen ----------
+  function go(form, n) {
+    form.dataset.step = String(n);
+    $$('.wiz-step', form).forEach((st) => { st.hidden = st.dataset.step !== String(n); });
+    $$('.wiz-progress li', form).forEach((li, i) => { li.classList.toggle('on', i < n); });
+    const msg = $('.form-msg', form); msg.className = 'form-msg'; msg.textContent = '';
+    const step = $(`.wiz-step[data-step="${n}"]`, form);
+    step.classList.remove('wiz-in'); void step.offsetWidth; step.classList.add('wiz-in');
+    const first = n === 1 ? form.elements.name : $('.format-opt input', form);
+    if (first) first.focus({ preventScroll: true });
+  }
+  function next(form) {
+    const email = form.elements.email;
+    if (!isEmail(email.value.trim())) {
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return error($('.form-msg', form), 'Bitte gib eine gültige E-Mail-Adresse ein.');
+    }
+    go(form, 2);
+  }
 
   const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
@@ -130,6 +157,7 @@
       }
       const name = (form.elements.name.value || '').trim();
       form.classList.add('done');
+      $('.wiz-progress', form).hidden = true;
       msg.textContent = `Danke${name ? ', ' + name : ''}! Du stehst auf der Liste – wir sehen uns am Tisch.`;
     } catch (err) {
       error(msg, 'Das hat leider nicht geklappt. Bitte versuche es noch einmal.');

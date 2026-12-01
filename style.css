@@ -756,3 +756,10 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
   .nav-links, .nav-right { gap: clamp(20px, 2.6vw, 34px); }
 }
 @media (max-width: 760px) { .nav-links { gap: 4px; } .nav-right { gap: 14px; } }
+
+/* Menü-Logo links (an der Inhaltskante), Links rechts mit Luft – keine Überlappung */
+.nav-logo { left: var(--gutter); transform: translateY(-50%); }
+.nav-right { margin-left: auto; }
+.nav.solid .nav-claim { opacity: 0; pointer-events: none; }
+@media (min-width: 761px) and (max-width: 1180px) { .nav-logo { left: var(--gutter); } }
+@media (max-width: 760px) { .nav-logo { left: var(--gutter); } }

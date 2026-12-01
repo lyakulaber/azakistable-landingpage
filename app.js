@@ -184,7 +184,7 @@
 
     try {
       if (cfg.mode === 'no-cors') {
-        await fetch(cfg.endpoint, { method: 'POST', mode: 'no-cors', body: data });
+        await fetch(cfg.endpoint, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
       } else {
         const res = await fetch(cfg.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(res.status);

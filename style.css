@@ -781,3 +781,13 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
   .nav.solid .nav-claim, .nav.logo-docked .nav-claim { margin-left: 0; }
   .nav-links, .nav-right { gap: clamp(22px, calc((50vw - var(--gutter) - 80px - 450px) / 4), 60px); }
 }
+
+/* Abschluss-Zitat: Zeilen nicht umbrechen, Kasten dafür breiter */
+.about-end .signup-inner { max-width: 1100px; }
+.about-end .signup-inner > p:not(.about-quote) { max-width: 620px; margin-left: auto; margin-right: auto; }
+.signup-inner > p.about-quote { font-size: clamp(24px, 5.4vw, 80px); }
+.about-quote .nw { white-space: nowrap; }
+
+/* "Gegründet von": Text oben am Foto ausrichten */
+.founder:not(.about-meaning) { align-items: start; }
+.founder:not(.about-meaning) .founder-text h2 { margin-top: 0; }

@@ -531,3 +531,7 @@ p.serif { font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em; }
 
 /* Vibe-Satz etwas kleiner */
 .vibe p { font-size: clamp(20px, 2vw, 28px); line-height: 1.3; }
+
+/* Newsletter-Buttons: Hover etwas heller als Schwarz statt grün */
+.signup-form .btn-dark { --fill: #45453f; }
+.signup-form .btn-dark:hover { border-color: #45453f; }

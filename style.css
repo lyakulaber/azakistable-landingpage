@@ -600,3 +600,6 @@ p.serif { font-family: var(--sans); font-weight: 400; letter-spacing: -0.01em; }
 .comm-points p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
 .subpage .community .section-head { text-align: center; margin-bottom: clamp(24px, 3vw, 40px); }
 @media (max-width: 860px) { .comm-story-inner, .comm-points { grid-template-columns: 1fr; } }
+
+/* Upcoming: Einleitung kleiner */
+.section-head p.up-intro { font-size: 15px; line-height: 1.55; max-width: 30em; margin: 14px auto 0; color: var(--muted); }

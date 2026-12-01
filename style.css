@@ -774,3 +774,10 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
   .nav-logo img { height: 58px; }
 }
 @media (min-width: 1101px) and (max-width: 1180px) { .nav-claim { font-size: 14px; } }
+
+/* Große Bildschirme: Logo mittig im Menü, Claim links, Links so weit wie möglich auseinander */
+@media (min-width: 1300px) {
+  .nav-logo { left: 50%; transform: translate(-50%, -50%); }
+  .nav.solid .nav-claim, .nav.logo-docked .nav-claim { margin-left: 0; }
+  .nav-links, .nav-right { gap: clamp(22px, calc((50vw - var(--gutter) - 80px - 450px) / 4), 60px); }
+}

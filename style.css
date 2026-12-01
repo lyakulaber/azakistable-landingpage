@@ -763,3 +763,14 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 .nav.solid .nav-claim { opacity: 0; pointer-events: none; }
 @media (min-width: 761px) and (max-width: 1180px) { .nav-logo { left: var(--gutter); } }
 @media (max-width: 760px) { .nav-logo { left: var(--gutter); } }
+
+/* Claim bleibt im Menü – rechts neben dem Logo, gleitet beim Andocken zur Seite */
+.nav-claim { white-space: nowrap; text-decoration: none; transition: margin-left .6s var(--ease), opacity .35s var(--ease); }
+.nav-claim:hover { opacity: .7; }
+@media (min-width: 1101px) {
+  .nav-claim { display: inline; visibility: visible !important; }
+  .nav.solid .nav-claim, .nav.logo-docked .nav-claim { opacity: 1; pointer-events: auto; margin-left: calc(58px * 1.948 + 22px); }
+  .nav.solid .nav-claim:hover, .nav.logo-docked .nav-claim:hover { opacity: .7; }
+  .nav-logo img { height: 58px; }
+}
+@media (min-width: 1101px) and (max-width: 1180px) { .nav-claim { font-size: 14px; } }

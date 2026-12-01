@@ -116,6 +116,7 @@
 
     const data = new FormData(form);
     data.set('interests', data.getAll('interests').join(', '));
+    data.set('field', data.getAll('field').join(', '));
     data.delete('_gotcha');
     data.set('source', 'landingpage');
     data.set('signed_up_at', new Date().toISOString());

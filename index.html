@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="assets/favicon-dark-a.png" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" href="assets/favicon-light-a.png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="assets/favicon-dark-a.png">
-<link rel="stylesheet" href="style.css?v=1796151084">
+<link rel="stylesheet" href="style.css?v=1796151633">
 </head>
 <body>
 
@@ -39,10 +39,12 @@
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-inner">
       <h1 class="hero-logo"><img src="assets/logo.png" alt="Azakï's Table"></h1>
-      <p class="hero-claim">a space for shared interests,<br>a creative collective</p>
-      <p class="hero-tags"><span>books</span><span>food</span><span>art</span><span>culture</span></p>
-      <p class="hero-soon">Die ersten Events kommen bald</p>
-      <button class="btn btn-light" data-open-signup>Newsletter anmelden</button>
+      <div class="hero-rest">
+        <p class="hero-claim">a space for shared interests,<br>a creative collective</p>
+        <p class="hero-tags"><span>books</span><span>food</span><span>art</span><span>culture</span></p>
+        <p class="hero-soon">Die ersten Events kommen bald</p>
+        <button class="btn btn-light" data-open-signup>Newsletter anmelden</button>
+      </div>
     </div>
   </section>
 
@@ -210,35 +212,35 @@
         <h2>Gut zu wissen</h2>
       </div>
       <div class="faq-list reveal">
-<details class="faq-item">
+<details class="faq-item" name="faq">
   <summary>Was ist Azakï’s Table?<span class="faq-icon" aria-hidden="true"></span></summary>
   <div class="faq-a"><p>Eine Community für kreative Menschen und alle, die mehr Kreativität in ihr Leben holen wollen. Wir treffen uns bei Events rund um books, food, art &amp; culture – an einem langen Tisch, mit Menschen, die du sonst vielleicht nie kennengelernt hättest.</p></div>
 </details>
-<details class="faq-item">
+<details class="faq-item" name="faq">
   <summary>Muss ich beruflich kreativ sein?<span class="faq-icon" aria-hidden="true"></span></summary>
   <div class="faq-a"><p>Nein. Ob Designerin, Koch, Student oder einfach neugierig – an unserem Tisch zählt nicht der Titel, sondern die Lust auf Austausch. Vorkenntnisse brauchst du für keines unserer Events.</p></div>
 </details>
-<details class="faq-item">
+<details class="faq-item" name="faq">
   <summary>Wann finden die ersten Events statt?<span class="faq-icon" aria-hidden="true"></span></summary>
   <div class="faq-a"><p>Termine stehen noch nicht fest. Wir kündigen die ersten Events zuerst im Newsletter an, bevor sie irgendwo anders zu sehen sind.</p></div>
 </details>
-<details class="faq-item">
+<details class="faq-item" name="faq">
   <summary>Was kostet ein Event?<span class="faq-icon" aria-hidden="true"></span></summary>
   <div class="faq-a"><p>Für jedes Event kaufst du ein Ticket. Die Preise geben wir zusammen mit den Terminen bekannt – je nach Format, zum Beispiel mit Essen oder Material.</p></div>
 </details>
-<details class="faq-item">
+<details class="faq-item" name="faq">
   <summary>Was bedeutet „Ich bin interessiert“?<span class="faq-icon" aria-hidden="true"></span></summary>
   <div class="faq-a"><p>Damit sagst du uns unverbindlich, auf welche Events du Lust hast. Es ist kein Ticketkauf. Die Events mit den meisten Interessierten planen wir zuerst – und du erfährst als Erste:r davon.</p></div>
 </details>
-<details class="faq-item">
+<details class="faq-item" name="faq">
   <summary>Kann ich allein kommen oder jemanden mitbringen?<span class="faq-icon" aria-hidden="true"></span></summary>
   <div class="faq-a"><p>Beides. Viele kommen allein und gehen mit neuen Kontakten nach Hause. Und wenn du jemanden mitbringen möchtest: umso schöner.</p></div>
 </details>
-<details class="faq-item">
+<details class="faq-item" name="faq">
   <summary>Ich habe eine Idee für ein Event. Kann ich mitmachen?<span class="faq-icon" aria-hidden="true"></span></summary>
   <div class="faq-a"><p>Sehr gern! Schreib uns auf <a href="https://instagram.com/azakistable" target="_blank" rel="noopener">Instagram</a> – wir freuen uns über Kreative, die etwas zeigen, teilen oder gemeinsam gestalten wollen.</p></div>
 </details>
-<details class="faq-item">
+<details class="faq-item" name="faq">
   <summary>Wie melde ich mich vom Newsletter ab?<span class="faq-icon" aria-hidden="true"></span></summary>
   <div class="faq-a"><p>Jederzeit mit einem Klick über den Abmeldelink in jeder Mail.</p></div>
 </details>
@@ -271,8 +273,7 @@
 <!-- Form template (wird in beide Formulare eingesetzt) -->
 <template id="formTpl">
   <ol class="wiz-progress" aria-label="Schritte">
-    <li class="on"><span>1</span>Über dich</li>
-    <li><span>2</span>Deine Interessen</li>
+    <li class="on"><span class="sr-only">Schritt 1 von 2</span></li><li><span class="sr-only">Schritt 2 von 2</span></li>
   </ol>
   <div class="wiz-step" data-step="1">
     <div class="form-fields">
@@ -333,7 +334,7 @@
   <p class="form-msg" role="status" aria-live="polite"></p>
 </template>
 
-<script src="config.js?v=1796151084"></script>
-<script src="app.js?v=1796151084"></script>
+<script src="config.js?v=1796151633"></script>
+<script src="app.js?v=1796151633"></script>
 </body>
 </html>

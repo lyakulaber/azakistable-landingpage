@@ -458,3 +458,46 @@ section h2 { font-size: clamp(32px, 4vw, 58px); }
 .about-meaning .founder-img { aspect-ratio: 4 / 5; }
 .about-meaning .founder-img > img { object-position: 50% 50%; }
 .about-meaning h2 { max-width: 14em; }
+
+/* ---------- Anmeldung als Wizard (1 Über dich → 2 Interessen) ---------- */
+.wiz-progress { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 500; color: var(--muted); }
+.wiz-progress li { display: flex; align-items: center; gap: 8px; transition: color .4s var(--ease); }
+.wiz-progress li + li::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .35; margin-right: 2px; }
+.wiz-progress span { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--grey); color: var(--muted); font-size: 12px; transition: background .4s var(--ease), color .4s var(--ease); }
+.wiz-progress li.on { color: var(--ink); }
+.wiz-progress li.on span { background: var(--ink); color: var(--white); }
+.wiz-step { display: flex; flex-direction: column; gap: 18px; }
+.wiz-step[hidden] { display: none; }
+.wiz-step.wiz-in { animation: wizIn .55s var(--ease) both; }
+@keyframes wizIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.wiz-step .btn-dark { align-self: flex-end; margin-top: 4px; }
+.wiz-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 4px; }
+.wiz-actions .btn-dark { margin: 0; }
+.wiz-back { background: none; border: 0; padding: 8px 0; font: inherit; font-size: 15px; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: color .2s; }
+.wiz-back::before { content: "←"; transition: transform .3s var(--ease); }
+.wiz-back:hover { color: var(--ink); }
+.wiz-back:hover::before { transform: translateX(-3px); }
+.formats-pick { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.formats-pick legend { font-size: 13px; font-weight: 500; color: var(--muted); padding: 0; margin-bottom: 6px; }
+.formats-hint { grid-column: 1 / -1; margin: 0 0 4px; font-family: var(--serif); font-size: 18px; line-height: 1.35; color: #3a3a37; }
+.format-opt { cursor: pointer; display: block; }
+.format-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.format-opt > span { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 14px 16px; border-radius: 14px; background: var(--grey); border: 1px solid transparent; transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease); }
+.format-opt strong { font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.1; }
+.format-opt small { font-size: 13px; line-height: 1.35; color: var(--muted); transition: color .3s var(--ease); }
+.format-opt:hover > span { transform: translateY(-2px); }
+.format-opt input:checked + span { background: var(--ink); color: var(--white); }
+.format-opt input:checked + span small { color: rgba(255,255,255,.7); }
+.format-opt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.signup-form.done .wiz-step, .signup-form.done .wiz-progress { display: none; }
+@media (max-width: 560px) {
+  .formats-pick { grid-template-columns: 1fr; }
+  .wiz-step .btn-dark { align-self: stretch; }
+  .wiz-actions { flex-direction: column-reverse; align-items: stretch; }
+}
+
+/* About-Seite: Abschnitts-Überschriften etwas kleiner */
+.subpage section h2, .subpage .founder-text h2, .subpage .desk-text h2 { font-size: clamp(28px, 3vw, 44px); }
+
+/* About-Intro: mehr Luft nach unten */
+.page-intro { padding-bottom: clamp(90px, 11vw, 170px) !important; }

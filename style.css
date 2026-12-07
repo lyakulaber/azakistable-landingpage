@@ -864,3 +864,6 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 .up-grid > .up-card { flex: 0 0 calc((100% - 48px) / 3); }
 @media (max-width: 1000px) { .up-grid { max-width: 760px; } .up-grid > .up-card { flex-basis: calc((100% - 24px) / 2); } }
 @media (max-width: 640px) { .up-grid > .up-card { flex-basis: 100%; } }
+
+/* Hintergrundbild minimal abdunkeln */
+.hero, .hero-bg, .signup { background-image: linear-gradient(rgba(20, 22, 24, .14), rgba(20, 22, 24, .14)), url("assets/img/hero-bg-2.jpg"); }

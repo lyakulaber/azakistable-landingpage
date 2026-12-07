@@ -897,3 +897,6 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 
 /* Neues Gründerinnen-Foto: Ausschnitt */
 .founder:not(.about-meaning) .founder-img > img { object-position: 50% 22%; }
+
+/* Woher die Idee kommt: Text links, Bild rechts */
+@media (min-width: 961px) { .desk { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } .desk .desk-text { order: 1; } .desk .desk-mood { order: 2; } }

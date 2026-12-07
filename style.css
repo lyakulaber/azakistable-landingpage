@@ -858,3 +858,9 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 .up-grid { grid-template-columns: repeat(4, 1fr); max-width: 1320px; }
 @media (max-width: 1100px) { .up-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
 @media (max-width: 640px) { .up-grid { grid-template-columns: 1fr; } }
+
+/* 5 Event-Cards: 3 + 2, zweite Reihe mittig */
+.up-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; max-width: 1080px; }
+.up-grid > .up-card { flex: 0 0 calc((100% - 48px) / 3); }
+@media (max-width: 1000px) { .up-grid { max-width: 760px; } .up-grid > .up-card { flex-basis: calc((100% - 24px) / 2); } }
+@media (max-width: 640px) { .up-grid > .up-card { flex-basis: 100%; } }

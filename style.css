@@ -891,3 +891,6 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 .upcoming { padding-bottom: clamp(40px, 5vw, 72px) !important; }
 .upcoming + .expect { padding-top: clamp(40px, 5vw, 72px) !important; }
 .step-no, .step:hover .step-no { display: block; width: auto; height: auto; border-radius: 0; background: none !important; color: var(--ink); font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 3vw, 48px); line-height: 1; margin-bottom: 28px; }
+
+/* Landing Community: Button direkt unter den Chips */
+.roles + .vibe { margin-top: clamp(32px, 4vw, 48px); }

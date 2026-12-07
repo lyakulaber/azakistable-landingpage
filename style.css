@@ -853,3 +853,8 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 /* Community: "Für wen" näher an den Text darüber */
 .subpage .comm-story { padding-bottom: clamp(24px, 3vw, 48px); }
 .subpage .community { padding-top: clamp(24px, 3vw, 48px); }
+
+/* 4 Event-Cards: eine Reihe auf breiten Screens */
+.up-grid { grid-template-columns: repeat(4, 1fr); max-width: 1320px; }
+@media (max-width: 1100px) { .up-grid { grid-template-columns: repeat(2, 1fr); max-width: 760px; } }
+@media (max-width: 640px) { .up-grid { grid-template-columns: 1fr; } }

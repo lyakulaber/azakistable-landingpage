@@ -883,3 +883,6 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 .founder-img:hover > img { transform: translateY(var(--py, 0)) scale(1.12); }
 .ig-follow:hover { box-shadow: none; }
 .desk-board.in img:hover { transform: rotate(var(--r)) !important; }
+
+/* Events-Seite: Cards direkt unter dem Intro */
+.page-intro:has(+ .upcoming) { padding-bottom: clamp(32px, 4vw, 56px) !important; }

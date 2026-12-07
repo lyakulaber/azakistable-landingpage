@@ -867,3 +867,19 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 
 /* Hintergrundbild minimal abdunkeln */
 .hero, .hero-bg, .signup { background-image: linear-gradient(rgba(20, 22, 24, .14), rgba(20, 22, 24, .14)), url("assets/img/hero-bg-2.jpg"); }
+
+/* Hover überall: nur Farbwechsel, keine Bewegung / kein Hochwischen */
+.btn::before, .nav-cta::before { transform: none !important; opacity: 0; transition: opacity .25s ease !important; }
+.btn:hover::before, .nav-cta:hover::before { opacity: 1; }
+.btn, .nav-cta { transition: color .25s ease, border-color .25s ease, background-color .25s ease !important; }
+.reveal-kids.in > *:hover, .roles.in li:hover, .comm-points.in li:hover,
+.interests label:hover span, .format-opt:hover > span,
+.ig-follow:hover, .ig-follow:hover .ig-ico, .ig-follow:hover .ig-arrow,
+.gallery img.in:hover, .desk-board.in img:hover, .ig-tile:hover img,
+.desk-mood:hover img, .desk-mood:hover .mask, .desk-mood:hover .desk-mood-inner,
+.more-link:hover svg, .up-btn:hover svg, .back-link:hover svg, .wiz-back:hover::before,
+.step:hover .step-no, .mission-card:hover .step-no { transform: none !important; }
+.gallery img.in:hover { border-radius: 14px; }
+.founder-img:hover > img { transform: translateY(var(--py, 0)) scale(1.12); }
+.ig-follow:hover { box-shadow: none; }
+.desk-board.in img:hover { transform: rotate(var(--r)) !important; }

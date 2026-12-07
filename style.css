@@ -849,3 +849,7 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 
 /* Community: Teilnahme & Erwartung */
 .comm-story-text h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2vw, 30px); letter-spacing: -0.01em; line-height: 1.1; margin: clamp(28px, 3vw, 40px) 0 12px; }
+
+/* Community: "Für wen" näher an den Text darüber */
+.subpage .comm-story { padding-bottom: clamp(24px, 3vw, 48px); }
+.subpage .community { padding-top: clamp(24px, 3vw, 48px); }

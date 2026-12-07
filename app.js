@@ -168,7 +168,7 @@
       return error(msg, 'Bitte bestätige die Einwilligung, damit wir dir schreiben dürfen.');
     }
     if (!cfg.endpoint) {
-      return error(msg, 'Die Anmeldung ist noch nicht verbunden – bitte versuche es bald noch einmal.');
+      return error(msg, 'Die Anmeldung ist noch nicht verbunden. Bitte versuche es bald noch einmal.');
     }
 
     const btn = $('button[type="submit"]', form);
@@ -192,7 +192,7 @@
       const name = (form.elements.name.value || '').trim();
       form.classList.add('done');
 
-      msg.textContent = `Danke${name ? ', ' + name : ''}! Du stehst auf der Liste – wir sehen uns am Tisch.`;
+      msg.textContent = `Danke${name ? ', ' + name : ''}! Du stehst auf der Liste. Wir sehen uns am Tisch!`;
     } catch (err) {
       error(msg, 'Das hat leider nicht geklappt. Bitte versuche es noch einmal.');
     } finally {

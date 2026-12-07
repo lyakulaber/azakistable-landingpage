@@ -894,3 +894,6 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 
 /* Landing Community: Button direkt unter den Chips */
 .roles + .vibe { margin-top: clamp(32px, 4vw, 48px); }
+
+/* Neues Gründerinnen-Foto: Ausschnitt */
+.founder:not(.about-meaning) .founder-img > img { object-position: 50% 22%; }

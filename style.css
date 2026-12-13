@@ -972,3 +972,46 @@ body.cs-page { min-height: 100vh; min-height: 100dvh; background: linear-gradien
 /* 5 Events: letzte Karte über die volle Breite, damit kein Loch entsteht */
 .formats-pick > .format-opt:last-child { grid-column: 1 / -1; }
 @media (min-width: 1000px) { .cs-page .formats-pick > .format-opt:last-child { grid-column: auto; } }
+/* Coming soon Desktop: Logo und Claim größer, Dialog etwas tiefer */
+@media (min-width: 1000px) {
+  .cs-main { padding-top: clamp(20px, 4.5vh, 56px); gap: clamp(18px, 4vh, 48px); }
+  .cs-logo { width: clamp(190px, 31vh, 400px); }
+  .cs-claim { font-size: clamp(19px, 3.1vh, 30px); margin-top: clamp(8px, 1.6vh, 18px); }
+}
+@media (min-width: 1000px) and (max-height: 780px) {
+  .cs-main { padding-top: 18px; gap: 16px; }
+  .cs-logo { width: clamp(150px, 24vh, 340px); }
+  .cs-claim { font-size: clamp(17px, 2.9vh, 26px); margin-top: 8px; }
+}
+@media (min-width: 1000px) {
+  .cs-main { position: relative; padding-bottom: 48px; }
+  .cs-foot { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; }
+}
+@media (min-width: 1000px) and (max-height: 780px) {
+  .cs-main { padding-top: 14px; gap: 12px; padding-bottom: 38px; }
+  .cs-logo { width: clamp(150px, 23vh, 340px); }
+  .cs-foot { bottom: 8px; }
+}
+/* Coming soon: Logo links, Claim rechts daneben (linksbündig) */
+@media (min-width: 700px) {
+  .cs-top { display: flex; align-items: center; justify-content: center; gap: clamp(22px, 3vw, 44px); text-align: left; }
+  .cs-top .cs-logo { margin: 0; flex: none; }
+  .cs-top .cs-claim { margin: 0; text-align: left; }
+}
+/* Autofill: kein blauer Browser-Hintergrund, Feld bleibt grau */
+.field input:-webkit-autofill, .field input:-webkit-autofill:hover, .field input:-webkit-autofill:focus, .field input:autofill {
+  -webkit-box-shadow: 0 0 0 40px var(--grey) inset !important; box-shadow: 0 0 0 40px var(--grey) inset !important;
+  -webkit-text-fill-color: var(--ink) !important; caret-color: var(--ink); transition: background-color 9999s ease-out 0s;
+}
+.field input:-webkit-autofill:focus { -webkit-box-shadow: 0 0 0 40px var(--white) inset !important; box-shadow: 0 0 0 40px var(--white) inset !important; }
+/* Coming soon Desktop: Kopf + Dialog senkrecht mittig */
+@media (min-width: 1000px) {
+  .cs-main { justify-content: center; gap: clamp(22px, 4.5vh, 52px); }
+}
+/* kein Springen beim Schrittwechsel: fester oberer Abstand statt Zentrierung */
+@media (min-width: 1000px) {
+  .cs-main { justify-content: flex-start; padding-top: max(20px, calc((100vh - 700px) / 2)); padding-top: max(20px, calc((100dvh - 700px) / 2)); }
+}
+@media (min-width: 1000px) and (max-height: 780px) {
+  .cs-main { padding-top: max(14px, calc((100vh - 640px) / 2)); padding-top: max(14px, calc((100dvh - 640px) / 2)); }
+}

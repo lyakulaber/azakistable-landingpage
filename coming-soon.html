@@ -7,44 +7,33 @@
 <meta name="description" content="Azakï's Table – a space for shared interests, a creative collective in Bielefeld. Literature, food, art, culture. Melde dich für den Newsletter an und verpasse keine Events.">
 <meta property="og:title" content="Azakï's Table">
 <meta property="og:description" content="a space for shared interests, a creative collective in Bielefeld – literature, food, art, culture">
-<meta property="og:image" content="assets/img/coming-soon-bg.jpg">
+<meta property="og:image" content="assets/img/coming-soon-bg-2.jpg">
 <meta name="theme-color" content="#8ea38f">
 <link rel="icon" type="image/png" href="assets/favicon-dark-a.png" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" href="assets/favicon-light-a.png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="assets/favicon-dark-a.png">
-<link rel="stylesheet" href="style.css?v=1797155913">
+<link rel="stylesheet" href="style.css?v=1797156120">
 </head>
 <body class="cs-page">
-<main>
-  <section class="hero cs-hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <h1 class="hero-logo"><img src="assets/logo.png" alt="Azakï's Table"></h1>
-      <div class="hero-rest">
-        <p class="hero-claim">a space for shared interests,<br>a creative collective in Bielefeld</p>
-        <p class="hero-tags"><span>literature</span><span>food</span><span>art</span><span>culture</span></p>
-        <p class="hero-soon">Die ersten Events kommen bald</p>
-        <button class="btn btn-light" data-open-signup>Newsletter anmelden</button>
-      </div>
-    </div>
-    <nav class="hero-foot" aria-label="Rechtliches">
-      <a href="https://www.instagram.com/azakistable/" target="_blank" rel="noopener">Instagram</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
-    </nav>
+<main class="cs-main">
+  <header class="cs-top">
+    <img class="cs-logo" src="assets/logo.png" alt="Azakï's Table">
+    <p class="cs-claim">a space for shared interests, a creative collective in Bielefeld</p>
+  </header>
+
+  <section class="modal cs-card" aria-labelledby="modalTitle">
+    <h2 id="modalTitle">Die ersten Events kommen bald</h2>
+    <p class="serif">Meld dich zum Newsletter an und sei dabei, wenn wir den Tisch decken. Wir schreiben dir, sobald neue Events anstehen.</p>
+    <form class="signup-form" novalidate></form>
   </section>
+
+  <nav class="cs-foot" aria-label="Rechtliches">
+    <a href="https://www.instagram.com/azakistable/" target="_blank" rel="noopener">Instagram</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+  </nav>
 </main>
 
-<!-- Signup dialog -->
-<dialog class="modal" id="signupDialog" aria-labelledby="modalTitle">
-  <button class="modal-close" data-close aria-label="Schließen">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-  </button>
-  <img class="modal-logo" src="assets/logo.png" alt="">
-  <h2 id="modalTitle">Newsletter anmelden</h2>
-  <p class="serif">Sei dabei, wenn wir den Tisch decken. Wir schreiben dir, sobald neue Events anstehen.</p>
-  <form class="signup-form" novalidate></form>
-</dialog>
 
 <!-- Form template (wird in beide Formulare eingesetzt) -->
 <template id="formTpl">
@@ -113,7 +102,7 @@
   <p class="form-msg" role="status" aria-live="polite"></p>
 </template>
 
-<script src="config.js?v=1797155913"></script>
-<script src="app.js?v=1797155913"></script>
+<script src="config.js?v=1797156120"></script>
+<script src="app.js?v=1797156120"></script>
 </body>
 </html>

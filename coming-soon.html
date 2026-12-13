@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="assets/favicon-dark-a.png" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" href="assets/favicon-light-a.png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="assets/favicon-dark-a.png">
-<link rel="stylesheet" href="style.css?v=1797156612">
+<link rel="stylesheet" href="style.css?v=1797156701">
 </head>
 <body class="cs-page">
 <main class="cs-main">
@@ -22,8 +22,8 @@
   </header>
 
   <section class="modal cs-card" aria-labelledby="modalTitle">
-    <h2 id="modalTitle">Die ersten Events kommen bald</h2>
-    <p class="serif">Meld dich zum Newsletter an und sei dabei, wenn wir den Tisch decken. Wir schreiben dir, sobald neue Events anstehen.</p>
+    <h2 id="modalTitle">Sei beim Opening Event dabei</h2>
+    <p class="serif">Wir planen unser erstes Event: das Opening von Azakï’s Table in Bielefeld. Trag dich ein, wenn du dabei sein möchtest, und du erfährst als Erste:r, wann und wo es stattfindet.</p>
     <form class="signup-form" novalidate></form>
   </section>
 
@@ -79,9 +79,10 @@
     </div>
   </div>
   <div class="wiz-step" data-step="2" hidden>
+    <input type="hidden" name="interests" value="Opening Event">
     <fieldset class="formats-pick">
-      <legend>Ich habe Interesse an</legend>
-      <p class="formats-hint">Wähle die Veranstaltungsreihen, bei denen du dabei sein möchtest. So wissen wir, was wir als Nächstes planen.</p>
+      <legend>Welche weiteren Events interessieren dich?</legend>
+      <p class="formats-hint">Nach dem Opening planen wir die nächsten Events. Wähle aus, worauf du Lust hast, dann wissen wir, was euch am meisten interessiert.</p>
       <label class="format-opt"><input type="checkbox" name="interests" value="Table Talk"><span><strong>Table Talk</strong><small>Impulse von Kreativen, danach ein offenes Gespräch am Tisch</small></span></label>
       <label class="format-opt"><input type="checkbox" name="interests" value="Pages &amp; Matcha"><span><strong>Pages &amp; Matcha</strong><small>Ein Buch als Impuls, ein Thema, ein offener Austausch</small></span></label>
       <label class="format-opt"><input type="checkbox" name="interests" value="Long Table Supper"><span><strong>Long Table Supper</strong><small>Ein langer Tisch, mehrere Gänge, neue Menschen</small></span></label>
@@ -102,7 +103,7 @@
   <p class="form-msg" role="status" aria-live="polite"></p>
 </template>
 
-<script src="config.js?v=1797156612"></script>
-<script src="app.js?v=1797156612"></script>
+<script src="config.js?v=1797156701"></script>
+<script src="app.js?v=1797156701"></script>
 </body>
 </html>

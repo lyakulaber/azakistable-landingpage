@@ -900,3 +900,14 @@ section:not(.hero) { padding-left: var(--side); padding-right: var(--side); }
 
 /* Woher die Idee kommt: Text links, Bild rechts */
 @media (min-width: 961px) { .desk { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } .desk .desk-text { order: 1; } .desk .desk-mood { order: 2; } }
+
+/* ---------- Coming-Soon-Seite ---------- */
+.cs-page .cs-hero, .cs-page .cs-hero .hero-bg { background-image: linear-gradient(rgba(16, 28, 40, .16), rgba(16, 28, 40, .16)), url("assets/img/coming-soon-bg.jpg"); background-color: #6f8fa6; }
+.cs-page .hero-bg { inset: -4% 0; }
+.cs-page .hero-foot { z-index: 1; }
+.cs-page .cs-hero { padding-top: clamp(72px, 10vh, 110px); padding-bottom: clamp(96px, 13vh, 130px); }
+
+/* Formular: Eingabefelder nicht über den Rand hinaus */
+.form-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.form-fields input { min-width: 0; width: 100%; }
+@media (max-width: 760px) { .form-fields { grid-template-columns: minmax(0, 1fr); } }

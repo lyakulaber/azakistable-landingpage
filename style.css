@@ -1023,3 +1023,14 @@ body.cs-page { min-height: 100vh; min-height: 100dvh; background: linear-gradien
 @media (min-width: 1000px) and (max-height: 780px) {
   .cs-main { padding-top: 14px; padding-bottom: 38px; }
 }
+/* Coming soon: Logo und Claim wieder untereinander, mittig */
+@media (min-width: 700px) {
+  .cs-top { display: block; text-align: center; }
+  .cs-top .cs-logo { margin: 0 auto; }
+  .cs-top .cs-claim { margin-top: clamp(8px, 1.6vh, 18px); text-align: center; }
+}
+@media (min-width: 1000px) and (max-height: 780px) {
+  .cs-logo { width: clamp(140px, 19vh, 300px); }
+  .cs-top .cs-claim { font-size: clamp(16px, 2.6vh, 24px); margin-top: 6px; }
+  .cs-main { gap: 10px; padding-top: 10px; }
+}

@@ -1016,3 +1016,10 @@ body.cs-page { min-height: 100vh; min-height: 100dvh; background: linear-gradien
   .cs-main { padding-top: max(14px, calc((100vh - 640px) / 2)); padding-top: max(14px, calc((100dvh - 640px) / 2)); }
 }
 @media (min-width: 700px) { .cs-top { gap: clamp(10px, 1.2vw, 18px); } }
+/* Coming soon Desktop: Kopf + Dialog senkrecht zentriert */
+@media (min-width: 1000px) {
+  .cs-main { justify-content: center; padding-top: 24px; padding-bottom: 48px; }
+}
+@media (min-width: 1000px) and (max-height: 780px) {
+  .cs-main { padding-top: 14px; padding-bottom: 38px; }
+}

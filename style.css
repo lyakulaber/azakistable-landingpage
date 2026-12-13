@@ -930,3 +930,6 @@ body.cs-page { min-height: 100vh; min-height: 100dvh; background: linear-gradien
 /* Coming-Soon: Logo & Claim größer */
 .cs-logo { width: clamp(220px, 28vw, 340px); }
 .cs-claim { font-size: clamp(21px, 2vw, 28px); line-height: 1.25; margin-top: 18px; }
+
+/* Coming-Soon: Logo & Claim höher */
+.cs-main { padding-top: clamp(14px, 2.5vh, 28px); gap: clamp(22px, 3vh, 36px); }

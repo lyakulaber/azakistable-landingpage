@@ -15,7 +15,7 @@
  */
 
 const SHEET_NAME = 'Anmeldungen';
-const HEADER = ['Zeit', 'Vorname', 'E-Mail', 'Interessen', 'Einwilligung', 'Quelle', 'Bereich'];
+const HEADER = ['Zeit', 'Vorname', 'E-Mail', 'Interessen', 'Einwilligung', 'Quelle', 'Bereich', 'Vorschlag'];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -30,7 +30,7 @@ function doPost(e) {
     const last = sh.getLastRow();
     const known = last > 1 ? sh.getRange(2, 3, last - 1, 1).getValues().map((r) => String(r[0]).toLowerCase()) : [];
     if (known.indexOf(email.toLowerCase()) === -1) {
-      sh.appendRow([new Date(), clean_(p.name), clean_(email), clean_(p.interests), 'ja', clean_(p.source || 'landingpage'), clean_(p.field)]);
+      sh.appendRow([new Date(), clean_(p.name), clean_(email), clean_(p.interests), 'ja', clean_(p.source || 'landingpage'), clean_(p.field), clean_(p.suggestion)]);
     }
   } finally {
     lock.releaseLock();
@@ -53,6 +53,7 @@ function doGet(e) {
       interests: String(r[3] || ''),
       source: String(r[5] || ''),
       field: String(r[6] || ''),
+      suggestion: String(r[7] || ''),
     })),
   });
 }

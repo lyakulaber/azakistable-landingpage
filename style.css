@@ -1015,3 +1015,4 @@ body.cs-page { min-height: 100vh; min-height: 100dvh; background: linear-gradien
 @media (min-width: 1000px) and (max-height: 780px) {
   .cs-main { padding-top: max(14px, calc((100vh - 640px) / 2)); padding-top: max(14px, calc((100dvh - 640px) / 2)); }
 }
+@media (min-width: 700px) { .cs-top { gap: clamp(10px, 1.2vw, 18px); } }

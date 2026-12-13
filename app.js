@@ -183,7 +183,7 @@
     data.set('interests', data.getAll('interests').join(', '));
     data.set('field', data.getAll('field').join(', '));
     data.delete('_gotcha');
-    data.set('source', 'landingpage');
+    data.set('source', document.body.dataset.source || 'landingpage');
     data.set('signed_up_at', new Date().toISOString());
 
     try {

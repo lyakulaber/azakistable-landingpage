@@ -14,6 +14,8 @@
  * GET ?token=…        → alle Anmeldungen als JSON (nur mit richtigem TOKEN)
  */
 
+// ID der Tabelle (aus der Sheet-Adresse zwischen /d/ und /edit)
+const SHEET_ID = '1NhRopJ0gQ6ErjFIMV6US2Eqy4mKJZBQTTCFHeITUGDI';
 const SHEET_NAME = 'Anmeldungen';
 const HEADER = ['Zeit', 'Vorname', 'E-Mail', 'Interessen', 'Einwilligung', 'Quelle', 'Bereich', 'Vorschlag'];
 
@@ -59,7 +61,7 @@ function doGet(e) {
 }
 
 function sheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);

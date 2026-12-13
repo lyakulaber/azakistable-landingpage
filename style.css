@@ -926,3 +926,7 @@ body.cs-page { min-height: 100vh; min-height: 100dvh; background: linear-gradien
 @media (max-width: 760px) { body.cs-page { background-attachment: scroll; } }
 .cs-page section.cs-card { padding: 36px 32px 28px !important; }
 @media (max-width: 760px) { .cs-page section.cs-card { padding: 30px 20px 24px !important; } }
+
+/* Coming-Soon: Logo & Claim größer */
+.cs-logo { width: clamp(220px, 28vw, 340px); }
+.cs-claim { font-size: clamp(21px, 2vw, 28px); line-height: 1.25; margin-top: 18px; }

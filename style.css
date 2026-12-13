@@ -941,3 +941,6 @@ body.cs-page { min-height: 100vh; min-height: 100dvh; background: linear-gradien
 .format-own small { font-size: 13px; line-height: 1.35; color: var(--muted); }
 .format-own input { margin-top: 8px; width: 100%; min-width: 0; border: 1px solid #dcdcd7; background: var(--white); border-radius: 999px; padding: 11px 16px; font: inherit; font-size: 15px; color: var(--ink); }
 .format-own input:focus { outline: none; border-color: var(--ink); }
+
+/* Coming-Soon: Karte wächst mit dem Formular */
+.cs-page .cs-card { max-height: none; height: auto; overflow: visible; }

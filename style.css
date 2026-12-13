@@ -944,3 +944,20 @@ body.cs-page { min-height: 100vh; min-height: 100dvh; background: linear-gradien
 
 /* Coming-Soon: Karte wächst mit dem Formular */
 .cs-page .cs-card { max-height: none; height: auto; overflow: visible; }
+
+/* Coming soon: Desktop zweispaltig, Dialog passt ohne Scrollen auf den Bildschirm */
+@media (min-width: 1000px) {
+  .cs-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 700px); grid-template-rows: 1fr auto; align-items: center; column-gap: clamp(40px, 6vw, 110px); row-gap: 16px; max-width: 1440px; margin: 0 auto; padding: clamp(20px, 3vh, 40px) clamp(32px, 5vw, 80px) 20px; }
+  .cs-top { grid-column: 1; grid-row: 1; }
+  .cs-logo { width: clamp(240px, 24vw, 380px); }
+  .cs-page .modal.cs-card { grid-column: 2; grid-row: 1; width: 100%; max-width: 700px; margin: 0; }
+  .cs-foot { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin-top: 0; }
+  .cs-page .formats-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cs-page .formats-pick .format-own { grid-column: span 1; }
+}
+@media (min-width: 1000px) and (max-height: 820px) {
+  .cs-page section.cs-card { padding: 26px 30px 22px !important; }
+  .cs-page .cs-card h2 { font-size: 26px; }
+  .cs-page .cs-card > p { font-size: 18px; margin: 8px 0 16px; }
+  .cs-page .signup-form, .cs-page .wiz-step { gap: 14px; }
+}

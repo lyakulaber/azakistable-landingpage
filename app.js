@@ -3,11 +3,14 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  $('#year').textContent = new Date().getFullYear();
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
 
   // ---------- Navigation: transparent über dem Hero, danach weiß ----------
   const nav = $('#nav');
   const hero = $('.hero');
+  // Seiten ohne Menü (z. B. Coming-Soon) überspringen den Navigationsteil
+  if (nav) {
   const onScroll = () => nav.classList.toggle('solid', !hero || window.scrollY > hero.offsetHeight - 80);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -29,6 +32,7 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   ['about', 'events', 'community'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  }
 
   // ---------- Einblenden beim Scrollen ----------
   const rv = new IntersectionObserver((entries) => {

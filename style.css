@@ -950,7 +950,7 @@ body.cs-page { min-height: 100vh; min-height: 100dvh; background: linear-gradien
   .cs-main { padding: clamp(14px, 2.5vh, 32px) 32px 16px; gap: clamp(12px, 2.2vh, 28px); }
   .cs-logo { width: clamp(160px, 24vh, 340px); }
   .cs-claim { font-size: clamp(17px, 2.6vh, 26px); margin-top: clamp(6px, 1.4vh, 16px); }
-  .cs-page .modal.cs-card { width: min(880px, 100%); max-width: 880px; }
+  .cs-page .modal.cs-card { width: min(760px, 100%); max-width: 760px; }
   .cs-page .formats-pick { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
   .cs-page .format-opt > span { padding: 12px 12px; }
   .cs-page .format-opt strong { font-size: 18px; }
@@ -972,3 +972,6 @@ body.cs-page { min-height: 100vh; min-height: 100dvh; background: linear-gradien
   .cs-logo { width: clamp(150px, 21vh, 340px); }
   .cs-page .cs-card > p { margin-bottom: 10px; }
 }
+/* 5 Events: letzte Karte über die volle Breite, damit kein Loch entsteht */
+.formats-pick > .format-opt:last-child { grid-column: 1 / -1; }
+@media (min-width: 1000px) { .cs-page .formats-pick > .format-opt:last-child { grid-column: auto; } }

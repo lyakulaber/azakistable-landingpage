@@ -952,9 +952,6 @@ body.cs-page { min-height: 100vh; min-height: 100dvh; background: linear-gradien
   .cs-claim { font-size: clamp(17px, 2.6vh, 26px); margin-top: clamp(6px, 1.4vh, 16px); }
   .cs-page .modal.cs-card { width: min(760px, 100%); max-width: 760px; }
   .cs-page .formats-pick { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-  .cs-page .format-opt > span { padding: 12px 12px; }
-  .cs-page .format-opt strong { font-size: 18px; }
-  .cs-page .format-opt small { font-size: 12px; }
   .cs-page .formats-pick .format-own { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: center; padding: 10px 12px 10px 16px; }
   .cs-page .format-own strong { grid-column: 1; grid-row: 1; font-size: 18px; }
   .cs-page .format-own small { grid-column: 1; grid-row: 2; }

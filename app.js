@@ -215,6 +215,7 @@
 
   // ---------- Dialog ----------
   const dlg = $('#signupDialog');
+  if (dlg) {
   $$('[data-open-signup]').forEach((b) => b.addEventListener('click', () => {
     // "Ich bin interessiert" an einem Event: dieses Event im Schritt 2 vorauswählen
     const pick = b.dataset.interest;
@@ -228,4 +229,5 @@
     const r = dlg.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
   });
+  }
 })();

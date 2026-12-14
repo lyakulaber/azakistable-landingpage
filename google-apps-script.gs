@@ -21,6 +21,11 @@
  *   Version "Neue Version" → Bereitstellen. Beim ersten Mal Zugriff auf Gmail erlauben
  *   (Google fragt nach der Berechtigung "E-Mails in Ihrem Namen senden").
  * - Limit: ein normales Gmail-Konto darf ca. 100 solcher Mails pro Tag senden.
+ *
+ * Geräte-Sync des Management-Tools (neu):
+ * - Das Tool speichert seinen kompletten Stand verschlüsselt als Datei im Drive-Ordner
+ *   "Azakis Table App" (nur mit dem App-Passwort lesbar – auch Google sieht nur Zeichensalat).
+ * - Jede Speicherung legt eine neue Datei an, die vorige wandert in den Papierkorb (30 Tage wiederherstellbar).
  */
 
 // ID der Tabelle (aus der Sheet-Adresse zwischen /d/ und /edit)
@@ -31,7 +36,11 @@ const WELCOME_SHEET = 'Willkommensmail';
 const SENDER_NAME = "Azakï's Table";
 
 function doPost(e) {
-  const p = (e && e.parameter) || {};
+  let p = (e && e.parameter) || {};
+  // Management-Tool schickt JSON als text/plain (große Datenmengen)
+  if (e && e.postData && /^text\/plain/.test(e.postData.type || '')) {
+    try { p = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'json' }); }
+  }
   if (p.action) return admin_(p);
   const email = String(p.email || '').trim().slice(0, 200);
   if (p._gotcha) return json_({ ok: true });
@@ -82,7 +91,43 @@ function admin_(p) {
     const sent = sendWelcome_(to, true);
     return json_({ ok: sent, error: sent ? '' : 'nicht eingerichtet', to: to });
   }
+  if (p.action === 'state-get') return stateGet_(p);
+  if (p.action === 'state-put') return statePut_(p);
   return json_({ ok: false, error: 'unknown' });
+}
+
+// ---------- Geräte-Sync (verschlüsselter App-Stand im Drive) ----------
+const APP_FOLDER = 'Azakis Table App';
+
+function stateGet_(p) {
+  const props = PropertiesService.getScriptProperties();
+  const rev = Number(props.getProperty('STATE_REV') || 0);
+  const id = props.getProperty('STATE_FILE');
+  if (!rev || !id) return json_({ ok: true, rev: 0, data: '' });
+  if (Number(p.have) === rev) return json_({ ok: true, rev: rev, same: true });
+  const f = DriveApp.getFileById(id);
+  return json_({ ok: true, rev: rev, at: f.getDateCreated().toISOString(), data: f.getBlob().getDataAsString() });
+}
+
+function statePut_(p) {
+  const data = String(p.data || '');
+  if (!data) return json_({ ok: false, error: 'empty' });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const rev = Number(props.getProperty('STATE_REV') || 0);
+    if (Number(p.baseRev) !== rev) return json_({ ok: false, error: 'conflict', rev: rev });
+    const it = DriveApp.getFoldersByName(APP_FOLDER);
+    const folder = it.hasNext() ? it.next() : DriveApp.createFolder(APP_FOLDER);
+    const file = folder.createFile(Utilities.newBlob(data, 'text/plain', 'app-stand-' + (rev + 1) + '.enc'));
+    const old = props.getProperty('STATE_FILE');
+    props.setProperties({ STATE_REV: String(rev + 1), STATE_FILE: file.getId() });
+    if (old) { try { DriveApp.getFileById(old).setTrashed(true); } catch (err) {} }
+    return json_({ ok: true, rev: rev + 1 });
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function welcomeSheet_() {

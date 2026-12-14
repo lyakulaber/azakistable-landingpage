@@ -12,19 +12,32 @@
  *
  * POST (Landingpage)  → neue Zeile im Blatt "Anmeldungen" (doppelte E-Mails werden ignoriert)
  * GET ?token=…        → alle Anmeldungen als JSON (nur mit richtigem TOKEN)
+ *
+ * Willkommens-Mail (neu):
+ * - Jede neue Anmeldung bekommt automatisch die Willkommens-Mail (über dein Google-Konto).
+ * - Inhalt kommt aus dem Management-Tool: Newsletter → „Willkommen am Tisch“ → „Ins Anmelde-Script übertragen“.
+ *   Gespeichert wird er im Blatt "Willkommensmail" dieser Tabelle.
+ * - Nach dem Einfügen dieses Codes: Bereitstellen → Bereitstellungen verwalten → Stift →
+ *   Version "Neue Version" → Bereitstellen. Beim ersten Mal Zugriff auf Gmail erlauben
+ *   (Google fragt nach der Berechtigung "E-Mails in Ihrem Namen senden").
+ * - Limit: ein normales Gmail-Konto darf ca. 100 solcher Mails pro Tag senden.
  */
 
 // ID der Tabelle (aus der Sheet-Adresse zwischen /d/ und /edit)
 const SHEET_ID = '1NhRopJ0gQ6ErjFIMV6US2Eqy4mKJZBQTTCFHeITUGDI';
 const SHEET_NAME = 'Anmeldungen';
-const HEADER = ['Zeit', 'Vorname', 'E-Mail', 'Interessen', 'Einwilligung', 'Quelle', 'Bereich', 'Vorschlag'];
+const HEADER = ['Zeit', 'Vorname', 'E-Mail', 'Interessen', 'Einwilligung', 'Quelle', 'Bereich', 'Vorschlag', 'Willkommensmail'];
+const WELCOME_SHEET = 'Willkommensmail';
+const SENDER_NAME = "Azakï's Table";
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
+  if (p.action) return admin_(p);
   const email = String(p.email || '').trim().slice(0, 200);
   if (p._gotcha) return json_({ ok: true });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || p.consent !== 'ja') return json_({ ok: false, error: 'invalid' });
 
+  let newRow = 0;
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
@@ -32,12 +45,64 @@ function doPost(e) {
     const last = sh.getLastRow();
     const known = last > 1 ? sh.getRange(2, 3, last - 1, 1).getValues().map((r) => String(r[0]).toLowerCase()) : [];
     if (known.indexOf(email.toLowerCase()) === -1) {
-      sh.appendRow([new Date(), clean_(p.name), clean_(email), clean_(p.interests), 'ja', clean_(p.source || 'landingpage'), clean_(p.field), clean_(p.suggestion)]);
+      sh.appendRow([new Date(), clean_(p.name), clean_(email), clean_(p.interests), 'ja', clean_(p.source || 'landingpage'), clean_(p.field), clean_(p.suggestion), '']);
+      newRow = sh.getLastRow();
     }
   } finally {
     lock.releaseLock();
   }
+  // Willkommens-Mail nur bei neuen Anmeldungen; ein Fehler beim Senden verhindert nie die Anmeldung
+  if (newRow) {
+    try {
+      if (sendWelcome_(email)) sheet_().getRange(newRow, 9).setValue(new Date());
+    } catch (err) {
+      sheet_().getRange(newRow, 9).setValue('Fehler: ' + String(err).slice(0, 200));
+    }
+  }
   return json_({ ok: true });
+}
+
+// Aufrufe aus dem Management-Tool (nur mit richtigem TOKEN)
+function admin_(p) {
+  const token = PropertiesService.getScriptProperties().getProperty('TOKEN');
+  if (!token || p.token !== token) return json_({ ok: false, error: 'unauthorized' });
+  if (p.action === 'welcome-save') {
+    const html = String(p.html || '');
+    if (!html || html.length > 49000) return json_({ ok: false, error: 'html' });
+    welcomeSheet_().getRange(1, 1, 4, 2).setValues([
+      ['Betreff', String(p.subject || '').slice(0, 200)],
+      ['HTML', html],
+      ['Aktiv', p.active === 'nein' ? 'nein' : 'ja'],
+      ['Stand', new Date()],
+    ]);
+    return json_({ ok: true });
+  }
+  if (p.action === 'welcome-test') {
+    const to = Session.getEffectiveUser().getEmail();
+    const sent = sendWelcome_(to, true);
+    return json_({ ok: sent, error: sent ? '' : 'nicht eingerichtet', to: to });
+  }
+  return json_({ ok: false, error: 'unknown' });
+}
+
+function welcomeSheet_() {
+  const ss = SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheetByName(WELCOME_SHEET) || ss.insertSheet(WELCOME_SHEET);
+}
+
+// schickt die gespeicherte Willkommens-Mail; false, wenn keine hinterlegt oder deaktiviert
+function sendWelcome_(to, test) {
+  const v = welcomeSheet_().getRange(1, 2, 3, 1).getValues();
+  const subject = String(v[0][0] || ''), html = String(v[1][0] || ''), active = String(v[2][0] || '') === 'ja';
+  if (!subject || !html || (!active && !test)) return false;
+  MailApp.sendEmail({
+    to: to,
+    subject: (test ? '[Test] ' : '') + subject,
+    htmlBody: html,
+    body: subject + '\n\nDiese E-Mail ist für die HTML-Ansicht gestaltet.',
+    name: SENDER_NAME,
+  });
+  return true;
 }
 
 function doGet(e) {
@@ -68,6 +133,7 @@ function sheet_() {
     sh.appendRow(HEADER);
     sh.setFrozenRows(1);
   }
+  if (sh.getRange(1, 9).getValue() === '') sh.getRange(1, 9).setValue('Willkommensmail');
   return sh;
 }
 
@@ -79,4 +145,32 @@ function clean_(v) {
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ---------- Automatische Backups ----------
+// Einmalig "backupEinrichten" ausführen: legt täglich um ca. 3 Uhr eine Kopie der Tabelle
+// im Drive-Ordner "Azakis Table Backups" an und löscht Kopien, die älter als 30 Tage sind.
+const BACKUP_FOLDER = 'Azakis Table Backups';
+const BACKUP_DAYS = 30;
+
+function backupEinrichten() {
+  ScriptApp.getProjectTriggers()
+    .filter((t) => t.getHandlerFunction() === 'backupErstellen')
+    .forEach((t) => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('backupErstellen').timeBased().everyDays(1).atHour(3).create();
+  backupErstellen(); // gleich das erste Backup
+}
+
+function backupErstellen() {
+  const it = DriveApp.getFoldersByName(BACKUP_FOLDER);
+  const folder = it.hasNext() ? it.next() : DriveApp.createFolder(BACKUP_FOLDER);
+  const stamp = Utilities.formatDate(new Date(), 'Europe/Berlin', 'yyyy-MM-dd');
+  DriveApp.getFileById(SHEET_ID).makeCopy('Anmeldungen Backup ' + stamp, folder);
+
+  const limit = Date.now() - BACKUP_DAYS * 24 * 60 * 60 * 1000;
+  const files = folder.getFiles();
+  while (files.hasNext()) {
+    const f = files.next();
+    if (f.getDateCreated().getTime() < limit) f.setTrashed(true);
+  }
 }

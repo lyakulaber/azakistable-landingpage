@@ -63,7 +63,7 @@ function doPost(e) {
   // Willkommens-Mail nur bei neuen Anmeldungen; ein Fehler beim Senden verhindert nie die Anmeldung
   if (newRow) {
     try {
-      if (sendWelcome_(email)) sheet_().getRange(newRow, 9).setValue(new Date());
+      if (sendWelcome_(email, false, String(p.name || '').trim())) sheet_().getRange(newRow, 9).setValue(new Date());
     } catch (err) {
       sheet_().getRange(newRow, 9).setValue('Fehler: ' + String(err).slice(0, 200));
     }
@@ -88,7 +88,7 @@ function admin_(p) {
   }
   if (p.action === 'welcome-test') {
     const to = Session.getEffectiveUser().getEmail();
-    const sent = sendWelcome_(to, true);
+    const sent = sendWelcome_(to, true, 'Test');
     return json_({ ok: sent, error: sent ? '' : 'nicht eingerichtet', to: to });
   }
   if (p.action === 'state-get') return stateGet_(p);
@@ -136,10 +136,15 @@ function welcomeSheet_() {
 }
 
 // schickt die gespeicherte Willkommens-Mail; false, wenn keine hinterlegt oder deaktiviert
-function sendWelcome_(to, test) {
+function sendWelcome_(to, test, name) {
   const v = welcomeSheet_().getRange(1, 2, 3, 1).getValues();
-  const subject = String(v[0][0] || ''), html = String(v[1][0] || ''), active = String(v[2][0] || '') === 'ja';
+  let subject = String(v[0][0] || ''), html = String(v[1][0] || ''), active = String(v[2][0] || '') === 'ja';
   if (!subject || !html || (!active && !test)) return false;
+  // persönliche Anrede: {{VORNAME:Ersatz}} → Vorname aus der Anmeldung (nur der erste Name), sonst Ersatzwort
+  const first = String(name || '').split(/\s+/)[0].slice(0, 40);
+  const safe = first.replace(/[<>&"']/g, '');
+  const fill = (t) => t.replace(/\{\{VORNAME(?::([^}]*))?\}\}/g, (m, fb) => safe || fb || '');
+  html = fill(html); subject = fill(subject);
   MailApp.sendEmail({
     to: to,
     subject: (test ? '[Test] ' : '') + subject,

@@ -98,17 +98,40 @@ function admin_(p) {
   return json_({ ok: false, error: 'unknown' });
 }
 
-// ---------- Geräte-Sync (verschlüsselter App-Stand im Drive) ----------
+// ---------- Geräte-Sync (verschlüsselter App-Stand) ----------
+// Gespeichert im Blatt „AppStand“ dieser Tabelle (keine Drive-Berechtigung nötig).
+// Spalte A = aktueller Stand, Spalte B = vorheriger Stand (zum Wiederherstellen), in Stücken à 40.000 Zeichen.
 const APP_FOLDER = 'Azakis Table App';
+const STATE_SHEET = 'AppStand';
+const CHUNK = 40000;
+
+function stateSheet_() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sh = ss.getSheetByName(STATE_SHEET);
+  if (!sh) { sh = ss.insertSheet(STATE_SHEET); sh.hideSheet(); }
+  return sh;
+}
+function stateRead_(sh, col) {
+  const last = sh.getLastRow();
+  if (!last) return '';
+  return sh.getRange(1, col, last, 1).getValues().map((r) => String(r[0] || '')).filter(Boolean).map((v) => v.slice(1)).join('');
+}
+function stateWrite_(sh, col, data) {
+  const parts = [];
+  for (let i = 0; i < data.length; i += CHUNK) parts.push(['~' + data.slice(i, i + CHUNK)]);
+  const last = sh.getLastRow();
+  if (last) sh.getRange(1, col, last, 1).clearContent();
+  if (parts.length) sh.getRange(1, col, parts.length, 1).setNumberFormat('@').setValues(parts);
+}
 
 function stateGet_(p) {
   const props = PropertiesService.getScriptProperties();
   const rev = Number(props.getProperty('STATE_REV') || 0);
-  const id = props.getProperty('STATE_FILE');
-  if (!rev || !id) return json_({ ok: true, rev: 0, data: '' });
+  if (!rev || props.getProperty('STATE_STORE') !== 'sheet') return json_({ ok: true, rev: 0, data: '' });
   if (Number(p.have) === rev) return json_({ ok: true, rev: rev, same: true });
-  const f = DriveApp.getFileById(id);
-  return json_({ ok: true, rev: rev, at: f.getDateCreated().toISOString(), data: f.getBlob().getDataAsString() });
+  const data = stateRead_(stateSheet_(), 1);
+  if (!data) return json_({ ok: true, rev: 0, data: '' });
+  return json_({ ok: true, rev: rev, at: props.getProperty('STATE_AT') || '', data: data });
 }
 
 function statePut_(p) {
@@ -118,14 +141,13 @@ function statePut_(p) {
   lock.waitLock(20000);
   try {
     const props = PropertiesService.getScriptProperties();
-    const rev = Number(props.getProperty('STATE_REV') || 0);
+    const rev = props.getProperty('STATE_STORE') === 'sheet' ? Number(props.getProperty('STATE_REV') || 0) : 0;
     if (Number(p.baseRev) !== rev) return json_({ ok: false, error: 'conflict', rev: rev });
-    const it = DriveApp.getFoldersByName(APP_FOLDER);
-    const folder = it.hasNext() ? it.next() : DriveApp.createFolder(APP_FOLDER);
-    const file = folder.createFile(Utilities.newBlob(data, 'text/plain', 'app-stand-' + (rev + 1) + '.enc'));
-    const old = props.getProperty('STATE_FILE');
-    props.setProperties({ STATE_REV: String(rev + 1), STATE_FILE: file.getId() });
-    if (old) { try { DriveApp.getFileById(old).setTrashed(true); } catch (err) {} }
+    const sh = stateSheet_();
+    const prev = stateRead_(sh, 1);
+    if (prev) stateWrite_(sh, 2, prev);
+    stateWrite_(sh, 1, data);
+    props.setProperties({ STATE_REV: String(rev + 1), STATE_STORE: 'sheet', STATE_AT: new Date().toISOString() });
     return json_({ ok: true, rev: rev + 1 });
   } finally {
     lock.releaseLock();

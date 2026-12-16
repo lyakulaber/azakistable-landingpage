@@ -41,7 +41,9 @@ function doPost(e) {
   if (e && e.postData && /^text\/plain/.test(e.postData.type || '')) {
     try { p = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'json' }); }
   }
-  if (p.action) return admin_(p);
+  if (p.action) {
+    try { return admin_(p); } catch (err) { console.error(err); return json_({ ok: false, error: 'server', msg: String(err && err.message || err).slice(0, 300) }); }
+  }
   const email = String(p.email || '').trim().slice(0, 200);
   if (p._gotcha) return json_({ ok: true });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || p.consent !== 'ja') return json_({ ok: false, error: 'invalid' });

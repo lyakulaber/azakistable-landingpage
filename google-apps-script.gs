@@ -23,8 +23,8 @@
  * - Limit: ein normales Gmail-Konto darf ca. 100 solcher Mails pro Tag senden.
  *
  * Geräte-Sync des Management-Tools (neu):
- * - Das Tool speichert seinen kompletten Stand verschlüsselt als Datei im Drive-Ordner
- *   "Azakis Table App" (nur mit dem App-Passwort lesbar – auch Google sieht nur Zeichensalat).
+ * - Das Tool speichert seinen kompletten Stand verschlüsselt im ausgeblendeten Blatt
+ *   "AppStand" dieser Tabelle (nur mit dem App-Passwort lesbar – auch Google sieht nur Zeichensalat).
  * - Jede Speicherung legt eine neue Datei an, die vorige wandert in den Papierkorb (30 Tage wiederherstellbar).
  */
 
